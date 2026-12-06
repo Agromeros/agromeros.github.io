@@ -1,206 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Alonso Romero — Ingeniero de IA & Data Scientist en Chile</title>
-  <meta name="description" content="Ingeniero Civil Industrial con mención en Ciencia de Datos (Universidad de los Andes). Diseño modelos de predicción y control con aprendizaje por refuerzo aplicados a energía e industria, con resultados medibles. Disponible para roles de AI/ML Engineer o Data Scientist."/>
-  <meta name="keywords" content="Alonso Romero, ingeniero de IA, data scientist Chile, machine learning, deep reinforcement learning, ciencia de datos, control de turbinas eólicas, Universidad de los Andes"/>
-  <meta name="robots" content="index, follow"/>
-  <meta name="author" content="Alonso Romero Sánchez"/>
-  <link rel="canonical" href="https://agromeros.github.io/"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:title" content="Alonso Romero — Ingeniero de IA & Data Scientist"/>
-  <meta property="og:description" content="Sistemas de predicción y control aplicados a energía e industria, con resultados medibles. Ingeniero Civil Industrial, mención en Ciencia de Datos."/>
-  <meta property="og:url" content="https://agromeros.github.io/"/>
-  <meta property="og:locale" content="es_CL"/>
-  <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Alonso Romero — Ingeniero de IA & Data Scientist"/>
-  <meta name="twitter:description" content="Sistemas de predicción y control aplicados a energía e industria, con resultados medibles."/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alonso Romero Sánchez",
-    "url": "https://agromeros.github.io/",
-    "jobTitle": "Ingeniero de IA & Data Scientist",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universidad de los Andes, Chile"
-    },
-    "email": "mailto:agromero@miuandes.cl",
-    "sameAs": [
-      "https://www.linkedin.com/in/alonsoromerosanchez",
-      "https://github.com/agromeros"
-    ]
-  }
-  </script>
-  <style>
-    :root { --bg:#F7F5F1;--text:#1A1A18;--muted:#6B6B65;--accent:#1D4E3F;--accent-light:#E8F0ED;--border:#DDD9D0;--white:#FFFFFF; }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
-    a{color:inherit;}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 4rem;background:rgba(247,245,241,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
-    .nav-right{display:flex;align-items:center;gap:2.5rem;}
-    .nav-links{display:flex;gap:2rem;list-style:none;}
-    .nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;transition:color 0.2s;}
-    .nav-links a:hover,.nav-links a.active{color:var(--accent);}
-    .nav-cta{display:inline-block;padding:0.55rem 1.35rem;background:var(--accent);color:var(--white)!important;text-decoration:none;font-size:0.85rem;font-weight:500;border-radius:2px;transition:opacity 0.2s;}
-    .nav-cta:hover{opacity:0.88;}
- 
-    .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;max-width:1080px;margin:0 auto;}
-    .hero-kicker{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.05rem;color:var(--accent);margin-bottom:1.25rem;animation:fadeUp 0.8s ease both;}
-    .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.18;letter-spacing:-0.02em;color:var(--text);margin-bottom:1.75rem;animation:fadeUp 0.8s ease 0.1s both;}
-    .hero-desc{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:2rem;animation:fadeUp 0.8s ease 0.2s both;}
-    .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;animation:fadeUp 0.8s ease 0.3s both;}
-    .btn-primary{display:inline-block;padding:0.85rem 2rem;background:var(--accent);color:var(--white);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.01em;border-radius:2px;transition:opacity 0.2s,transform 0.2s;}
-    .btn-primary:hover{opacity:0.88;transform:translateY(-1px);}
-    .btn-secondary{display:inline-block;padding:0.85rem 2rem;background:transparent;color:var(--text);text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.01em;border:1px solid var(--border);border-radius:2px;transition:border-color 0.2s,transform 0.2s;}
-    .btn-secondary:hover{border-color:var(--accent);transform:translateY(-1px);}
-    .hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;animation:fadeUp 0.8s ease 0.4s both;}
-    .hero-card{background:var(--white);padding:1.5rem 1.5rem 1.6rem;}
-    .hero-card-value{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text);line-height:1.25;margin-bottom:0.6rem;}
-    .hero-card-desc{font-size:0.82rem;color:var(--muted);line-height:1.5;}
- 
-    section{max-width:1080px;margin:0 auto;padding:5rem 4rem;}
-    .section-header{margin-bottom:2.5rem;}
-    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-0.02em;color:var(--text);margin-bottom:0.6rem;}
-    .section-sub{color:var(--muted);font-weight:300;font-size:0.95rem;}
-    .divider{border:none;border-top:1px solid var(--border);margin:0 4rem;}
- 
-    .projects-grid{display:grid;grid-template-columns:1fr;gap:1rem;}
-    .project-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;transition:border-color 0.2s,transform 0.2s;text-decoration:none;color:inherit;}
-    .project-card:hover{border-color:var(--accent);transform:translateY(-2px);}
-    .project-tag{display:inline-block;font-size:0.7rem;font-weight:500;color:var(--accent);background:var(--accent-light);padding:0.2rem 0.6rem;border-radius:2px;margin-bottom:0.75rem;}
-    .project-title{font-family:'DM Serif Display',serif;font-size:1.4rem;letter-spacing:-0.02em;margin-bottom:0.5rem;line-height:1.25;}
-    .project-desc{font-size:0.9rem;color:var(--muted);font-weight:300;line-height:1.6;margin-bottom:1rem;}
-    .project-tags-stack{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;}
-    .tech-pill{font-size:0.7rem;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:2px;}
-    .project-arrow{font-size:1.5rem;color:var(--border);transition:color 0.2s,transform 0.2s;margin-top:0.25rem;}
-    .project-card:hover .project-arrow{color:var(--accent);transform:translate(3px,-3px);}
-    .section-cta{margin-top:2rem;}
-    .text-link{color:var(--accent);text-decoration:none;font-size:0.9rem;font-weight:500;border-bottom:1px solid var(--accent);padding-bottom:0.1rem;}
-    .text-link:hover{opacity:0.75;}
- 
-    .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
-    .contact-text h2{font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-0.02em;line-height:1.25;margin-bottom:1rem;}
-    .contact-text p{color:var(--muted);font-weight:300;font-size:1rem;line-height:1.7;margin-bottom:2rem;}
-    .contact-links{display:flex;flex-direction:column;gap:1rem;}
-    .contact-link{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);font-size:0.9rem;padding:1rem 1.25rem;background:var(--white);border:1px solid var(--border);border-radius:4px;transition:border-color 0.2s,transform 0.2s;}
-    .contact-link:hover{border-color:var(--accent);transform:translateX(4px);}
-    .contact-link-icon{width:36px;height:36px;background:var(--accent-light);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-    .contact-link-label{font-size:0.7rem;font-weight:500;color:var(--muted);}
-    .contact-link-value{font-weight:500;font-size:0.9rem;}
- 
-    footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;}
-    footer p{font-size:0.8rem;color:var(--muted);}
-    .footer-philosophy{font-family:'DM Serif Display',serif;font-style:italic;font-size:0.85rem;color:var(--accent);}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-    .fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
-    .fade-in.visible{opacity:1;transform:translateY(0);}
-    @media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.hero{padding:6rem 1.5rem 3rem;}.hero-cards{grid-template-columns:1fr;}section{padding:3.5rem 1.5rem;}.divider{margin:0 1.5rem;}.contact-inner{grid-template-columns:1fr;gap:2rem;}footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem;}}
-  </style>
-</head>
-<body>
-
-  <nav>
-    <a href="index.html" class="nav-logo">Alonso Romero</a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="about.html">Sobre mí</a></li>
-        <li><a href="projects.html">Proyectos</a></li>
-        <li><a href="experience.html">Experiencia</a></li>
-      </ul>
-      <a href="mailto:agromero@miuandes.cl" class="nav-cta">Contactar</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <p class="hero-kicker">Problema → Modelo → Impacto</p>
-    <h1>Entendiendo el problema antes de aplicar el modelo.</h1>
-    <p class="hero-desc">Soy Alonso Romero, egresado de Ingeniería Civil Industrial con mención en Ciencia de Datos de la Universidad de los Andes. Busco diseñar modelos de IA y analítica avanzada para resolver problemas complejos en sistemas reales relacionados con predicción, clasificación, detección y toma de decisiones. Además, me motiva conectar el negocio con la tecnología adecuada según las necesidades de las empresas ya que el problema importa tanto como la solución.</p>
-    <div class="hero-cta">
-      <a href="mailto:agromero@miuandes.cl" class="btn-primary">Conversemos</a>
-      <a href="projects.html" class="btn-secondary">Ver proyectos</a>
-    </div>
-    <div class="hero-cards">
-      <div class="hero-card">
-        <div class="hero-card-value">Modelado IA y estadística avanzada</div>
-        <div class="hero-card-desc">Desarrollo de modelos de machine learning, deep learning y reinforcement learning. Enfoque frecuentista y bayesiano.</div>
-      </div>
-      <div class="hero-card">
-        <div class="hero-card-value">Análisis y visualización de datos</div>
-        <div class="hero-card-desc">Pipeline de datos, análisis descriptivo, predictivo y prescriptivo. Inferencia estadística y visualización de datos.</div>
-      </div>
-      <div class="hero-card">
-        <div class="hero-card-value">Gestión de proyectos</div>
-        <div class="hero-card-desc">Planificación, ejecución y control de proyectos, aplicando metodologías ágiles y predictiva (Waterfall). </div>
-      </div>
-    </div>
-  </header>
-
-  <hr class="divider"/>
-
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Proyecto destacado</h2>
-      <p class="section-sub">El más completo hasta ahora: predicción, control y una función de recompensa multiobjetivo, probada en dos escenarios reales.</p>
-    </div>
-    <div class="projects-grid">
-      <a href="projects.html" class="project-card fade-in">
-        <div>
-          <span class="project-tag">Tesis de grado · 2026</span>
-          <h3 class="project-title">Control multiobjetivo del ángulo de paso en turbinas eólicas mediante un modelo híbrido de predicción y optimización.</h3>
-          <p class="project-desc">El ángulo de paso (pitch) es el mecanismo más crítico para contrarrestar inestabilidades de potencia y desgaste en una turbina. Construí un sistema híbrido: una red LSTM anticipa el viento y un agente DDPG ajusta el pitch en tiempo real, equilibrando generación, estabilidad y vida útil del equipo.</p>
-          <div class="project-tags-stack">
-            <span class="tech-pill">Python</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">LSTM</span><span class="tech-pill">DDPG</span><span class="tech-pill">Control</span><span class="tech-pill">Optimización</span>
-          </div>
-        </div>
-        <div class="project-arrow">↗</div>
-      </a>
-    </div>
-    <div class="section-cta fade-in">
-      <a href="projects.html" class="text-link">Ver todos los proyectos</a>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <section id="contacto">
-    <div class="contact-inner">
-      <div class="contact-text fade-in">
-        <h2>¿Tienes un problema que se resolvería mejor con datos?</h2>
-        <p>Busco oportunidades como Junior AI/ML Engineer, Data Scientist o Analista de Datos. Si tu equipo necesita modelar algo bajo incertidumbre —o simplemente quieres una segunda mirada técnica sobre un proyecto— escríbeme.</p>
-        <a href="mailto:agromero@miuandes.cl" class="btn-primary">Escríbeme</a>
-      </div>
-      <div class="contact-links fade-in">
-        <a href="mailto:agromero@miuandes.cl" class="contact-link">
-          <div class="contact-link-icon">✉️</div>
-          <div><div class="contact-link-label">Email</div><div class="contact-link-value">agromero@miuandes.cl</div></div>
-        </a>
-        <a href="https://www.linkedin.com/in/alonsoromerosanchez" target="_blank" class="contact-link">
-          <div class="contact-link-icon">in</div>
-          <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">/in/alonsoromerosanchez</div></div>
-        </a>
-        <a href="https://github.com/agromeros" target="_blank" class="contact-link">
-          <div class="contact-link-icon">⌥</div>
-          <div><div class="contact-link-label">GitHub</div><div class="contact-link-value">/agromeros</div></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Alonso Romero Sánchez</p>
-    <span class="footer-philosophy">Problema → Modelo → Impacto</span>
-  </footer>
-
-  <script>
-    const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.1});
-    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-  </script>
-</body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Data Science & Business Analytics — Alonso Romero</title>
+        <meta name="description" content="Portafolio de Alonso Romero: datos, inteligencia artificial y optimización para comprender problemas y evaluar decisiones. Energía y operaciones.">
+        <meta name="theme-color" content="#245C64">
+        <link rel="canonical" href="https://agromeros.github.io/">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Data Science & Business Analytics — Alonso Romero">
+        <meta property="og:description" content="Portafolio de Alonso Romero: datos, inteligencia artificial y optimización para comprender problemas y evaluar decisiones. Energía y operaciones.">
+        <meta property="og:url" content="https://agromeros.github.io/index.html">
+        <meta property="og:locale" content="es_CL">
+        <meta name="twitter:card" content="summary">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <header class="site-header">
+            <div class="nav-wrap">
+                <a class="wordmark" href="index.html">Alonso Romero<span>Datos, contexto y decisiones.</span></a>
+                <nav aria-label="Navegación principal">
+                    <a href="index.html" aria-current="page">Inicio</a>
+                    <a href="projects.html">Proyectos</a>
+                    <a href="experience.html">Experiencia</a>
+                    <a href="about.html">Sobre mí</a>
+                    <a class="nav-contact" href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </header>
+        <main id="contenido">
+            <section class="hero wrap">
+                <div class="hero-copy">
+                    <p class="eyebrow">Alonso Romero · Data Science &amp; Business Analytics</p>
+                    <h1>De los datos<br>a la decisión.<br><em>De la decisión<br>al impacto.</em></h1>
+                    <p class="lead">Soy egresado de Ingeniería Civil Industrial. Desarrollo modelos de datos, IA y optimización para comprender problemas, evaluar alternativas y apoyar decisiones.</p>
+                    <p class="hero-note">Mi foco: conectar el análisis con el contexto del negocio.<br>Mi interés: energía y operaciones.</p>
+                    <div class="actions">
+                        <a class="button" href="projects.html">Explora proyectos <span aria-hidden="true">↗</span></a>
+                        <a class="button secondary" href="documents/CV_Alonso_Romero.pdf">Ver CV <span class="file-type">PDF</span></a>
+                    </div>
+                    <div class="secondary-links">
+                        <a href="about.html">Sobre mí</a>
+                        <a href="experience.html">Experiencia</a>
+                    </div>
+                </div>
+                <aside class="hero-study" aria-labelledby="study-title">
+                    <div class="study-top">
+                        <span class="eyebrow">Una pregunta que he trabajado</span>
+                        <span class="folio">01 / EÓLICA</span>
+                    </div>
+                    <h2 id="study-title">¿Generar más es siempre operar mejor?</h2>
+                    <p>En mi tesis estudié cómo equilibrar tres objetivos al controlar una turbina eólica.</p>
+                    <ol class="objective-list">
+                        <li>
+                            <span>01</span>
+                            <div>
+                                <strong>Generación</strong>
+                                <small>Capturar energía del viento.</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span>02</span>
+                            <div>
+                                <strong>Estabilidad</strong>
+                                <small>Reducir la variabilidad del rotor.</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span>03</span>
+                            <div>
+                                <strong>Control</strong>
+                                <small>Limitar el movimiento del pitch.</small>
+                            </div>
+                        </li>
+                    </ol>
+                    <p class="study-caption">Predicción LSTM + control DDPG.<br>Evaluación experimental en dos escenarios.</p>
+                    <a class="text-link" href="projects.html#tesis">Conoce el caso<span aria-hidden="true"> ↗</span></a>
+                </aside>
+            </section>
+            <section class="section wrap" aria-labelledby="selected">
+                <div class="section-intro">
+                    <p class="eyebrow">Trabajo seleccionado</p>
+                    <h2 id="selected">Tres maneras de<br>trabajar con datos.</h2>
+                    <p>Modelamiento, análisis y visualización. Cada caso explica la pregunta, el trabajo realizado y el alcance de sus conclusiones.</p>
+                </div>
+                <div class="project-list">
+                    <a class="project-row" href="projects.html#tesis">
+                        <span class="row-number">01</span>
+                        <div>
+                            <p class="eyebrow">Energía · Investigación aplicada</p>
+                            <h3>Predecir el viento. Evaluar cómo controlar una turbina.</h3>
+                            <p>Una arquitectura LSTM + DDPG para estudiar el equilibrio entre potencia, estabilidad y movimiento de las palas.</p>
+                            <span class="stack">Python · TensorFlow · Aprendizaje por refuerzo</span>
+                        </div>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="project-row" href="projects.html#athena">
+                        <span class="row-number">02</span>
+                        <div>
+                            <p class="eyebrow">Operaciones · Análisis de datos</p>
+                            <h3>Entender qué ocurre en un centro de llamadas.</h3>
+                            <p>Consultas SQL en Amazon Athena y visualización en Python para explorar atención, desconexiones y calidad de audio.</p>
+                            <span class="stack">SQL · Amazon Athena · Python</span>
+                        </div>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="project-row" href="projects.html#seguridad">
+                        <span class="row-number">03</span>
+                        <div>
+                            <p class="eyebrow">Territorio · Business Analytics</p>
+                            <h3>Explorar patrones en los incidentes de una ciudad.</h3>
+                            <p>Preparación de datos en KNIME y un dashboard en Power BI para examinar zonas, horarios y tipos de incidentes.</p>
+                            <span class="stack">KNIME · Power BI · ETL</span>
+                        </div>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </section>
+            <section class="context-section">
+                <div class="wrap split">
+                    <div>
+                        <p class="eyebrow">Experiencia en organizaciones</p>
+                        <h2>El contexto también<br>forma parte del análisis.</h2>
+                        <p>He trabajado en transformación digital, evaluación de iniciativas y seguimiento de proyectos eólicos. Esa experiencia conecta mi formación técnica con preguntas operacionales y de negocio.</p>
+                        <a class="text-link" href="experience.html">Explora mi experiencia<span aria-hidden="true"> ↗</span></a>
+                    </div>
+                    <dl class="evidence">
+                        <div>
+                            <dt>4.122 registros</dt>
+                            <dd>Consolidados durante una migración SAP en SK Converge.</dd>
+                        </div>
+                        <div>
+                            <dt>819 defectos</dt>
+                            <dd>Analizados para apoyar el seguimiento de pruebas en nueve empresas.</dd>
+                        </div>
+                        <div>
+                            <dt>Evaluación de alternativas</dt>
+                            <dd>Análisis económico y dashboards de iniciativas solares, inversión y seguridad regional en Innspiral.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+            <section class="section wrap split about-preview">
+                <p class="eyebrow">Mi forma de trabajar</p>
+                <div>
+                    <h2>Primero, entender<br>qué necesitamos decidir.</h2>
+                    <p>No todos los problemas necesitan el mismo modelo. Me interesa comprender el contexto, revisar los datos disponibles y hacer explícitos los supuestos antes de interpretar un resultado.</p>
+                    <a class="text-link" href="about.html">Un poco más sobre mí<span aria-hidden="true"> ↗</span></a>
+                </div>
+            </section>
+        </main>
+        <footer id="contacto" class="site-footer">
+            <div class="wrap contact-grid">
+                <div>
+                    <p class="eyebrow">Sigamos la conversación</p>
+                    <h2>¿Conversamos sobre datos<br>y decisiones?</h2>
+                    <p>Busco oportunidades en Chile como Data Scientist junior o Data Analyst. También me interesa intercambiar ideas sobre energía, analítica y optimización.</p>
+                </div>
+                <div class="contact-list">
+                    <a href="mailto:agromero@miuandes.cl"><span>Email</span>agromero@miuandes.cl ↗</a>
+                    <a href="https://www.linkedin.com/in/agromeros/"><span>Trayectoria y conversación</span>LinkedIn ↗</a>
+                    <a href="https://github.com/agromeros"><span>Código y documentación</span>GitHub ↗</a>
+                </div>
+            </div>
+            <div class="wrap footer-bottom">
+                <span>© 2026 Alonso Romero Sánchez · Santiago, Chile</span>
+                <span>Comprender. Evaluar. Decidir.</span>
+            </div>
+        </footer>
+    </body>
 </html>

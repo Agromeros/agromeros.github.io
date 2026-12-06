@@ -1,297 +1,111 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sobre mí — Alonso Romero, Ingeniero de IA & Data Scientist</title>
-  <meta name="description" content="Ingeniero Civil Industrial con mención en Ciencia de Datos (Universidad de los Andes). Trayectoria en transformación digital, innovación y gestión ágil, hoy aplicada a sistemas de IA."/>
-  <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://agromeros.github.io/about.html"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root{--bg:#F7F5F1;--text:#1A1A18;--muted:#6B6B65;--accent:#1D4E3F;--accent-light:#E8F0ED;--border:#DDD9D0;--white:#FFFFFF;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 4rem;background:rgba(247,245,241,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
-    .nav-right{display:flex;align-items:center;gap:2.5rem;}
-    .nav-links{display:flex;gap:2rem;list-style:none;}
-    .nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;transition:color 0.2s;}
-    .nav-links a:hover,.nav-links a.active{color:var(--accent);}
-    .nav-cta{display:inline-block;padding:0.55rem 1.35rem;background:var(--accent);color:var(--white)!important;text-decoration:none;font-size:0.85rem;font-weight:500;border-radius:2px;transition:opacity 0.2s;}
-    .nav-cta:hover{opacity:0.88;}
- 
-    /* PAGE HEADER */
-    .page-header{padding:10rem 4rem 4rem;max-width:1200px;margin:0 auto;border-bottom:1px solid var(--border);}
-    .page-header h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.15;letter-spacing:-0.02em;color:var(--text);margin-bottom:1rem;}
-    .page-header p{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.7;}
- 
-    section{max-width:1200px;margin:0 auto;padding:5rem 4rem;}
-    .section-header{margin-bottom:2.5rem;}
-    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-0.02em;color:var(--text);}
-    .divider{border:none;border-top:1px solid var(--border);margin:0 4rem;}
- 
-    /* BIO GRID */
-    .bio-grid{display:grid;grid-template-columns:2fr 1fr;gap:5rem;align-items:center;}
-    .bio-text p{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:1.25rem;}
-    .bio-text p:last-child{margin-bottom:0;}
-    .bio-photo-wrap{justify-self:center;align-self:center;}
-    .bio-photo{width:260px;height:260px;border-radius:50%;overflow:hidden;background:var(--white);border:2px solid var(--border);box-shadow:0 0 0 8px var(--accent-light);}
-    .bio-photo img{width:100%;height:100%;object-fit:cover;display:block;}
-    .bio-sidebar{display:flex;flex-direction:column;gap:1.5rem;}
-    .bio-stat{border-left:2px solid var(--accent);padding-left:1rem;}
-    .bio-stat-label{font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;}
-    .bio-stat-value{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);line-height:1.3;}
- 
-    /* EDUCATION */
-    .edu-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2rem;margin-bottom:1rem;}
-    .edu-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;gap:2rem;}
-    .edu-institution{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--text);letter-spacing:-0.01em;}
-    .edu-period{font-size:0.75rem;font-weight:500;color:var(--muted);letter-spacing:0.05em;white-space:nowrap;padding-top:0.25rem;}
-    .edu-degree{font-size:0.95rem;color:var(--accent);font-weight:500;margin-bottom:0.5rem;}
-    .edu-desc{font-size:0.875rem;color:var(--muted);font-weight:300;line-height:1.6;}
- 
-    /* SKILLS GRID */
-    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
-    .skill-category{background:var(--white);padding:2rem;}
-    .skill-category-title{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;}
-    .skill-items{display:flex;flex-direction:column;gap:0.5rem;}
-    .skill-item{font-size:0.9rem;color:var(--text);display:flex;align-items:center;gap:0.6rem;}
-    .skill-item::before{content:'';display:block;width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0;}
-    .skill-badges{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;padding-top:1rem;border-top:1px solid var(--border);}
-    .skill-badges img{height:26px;border-radius:3px;display:block;}
- 
-    /* COURSES */
-    .courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
-    .course-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;}
-    .course-name{font-size:0.9rem;font-weight:500;color:var(--text);margin-bottom:0.15rem;}
-    .course-issuer{font-size:0.75rem;color:var(--muted);}
-    .course-institution{font-size:0.95rem;color:var(--accent);font-weight:500;margin-bottom:0.5rem;}
- 
-    /* INTERESTS */
-    .interests-row{display:flex;flex-wrap:wrap;gap:0.75rem;}
-    .interest-pill{display:flex;align-items:center;gap:0.5rem;background:var(--white);border:1px solid var(--border);border-radius:4px;padding:0.6rem 1rem;font-size:0.875rem;color:var(--text);}
- 
-    /* LANGUAGES */
-    .lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
-    .lang-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.25rem 1.5rem;}
-    .lang-name{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:0.25rem;}
-    .lang-level{font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);}
- 
-    footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;}
-    footer p{font-size:0.8rem;color:var(--muted);}
-    .footer-philosophy{font-family:'DM Serif Display',serif;font-style:italic;font-size:0.85rem;color:var(--accent);}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-    .fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
-    .fade-in.visible{opacity:1;transform:translateY(0);}
-    @media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.page-header{padding:8rem 1.5rem 3rem;}section{padding:4rem 1.5rem;}.divider{margin:0 1.5rem;}.bio-grid{grid-template-columns:1fr;gap:2rem;}.bio-photo-wrap{order:-1;}.bio-photo{width:180px;height:180px;}.skills-grid{grid-template-columns:1fr;}.courses-grid{grid-template-columns:1fr;}.lang-grid{grid-template-columns:1fr;}footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem;}}
-  </style>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre mí — Alonso Romero</title>
+    <meta name="description" content="Conoce a Alonso Romero: formación en ingeniería industrial, interés en datos y decisiones, energía, operaciones y experiencia empresarial.">
+    <meta name="theme-color" content="#245C64">
+    <link rel="canonical" href="https://agromeros.github.io/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sobre mí — Alonso Romero">
+    <meta property="og:description" content="Conoce a Alonso Romero: formación en ingeniería industrial, interés en datos y decisiones, energía, operaciones y experiencia empresarial.">
+    <meta property="og:url" content="https://agromeros.github.io/about.html">
+    <meta property="og:locale" content="es_CL">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <nav>
-    <a href="index.html" class="nav-logo">Alonso Romero</a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="about.html" class="active">Sobre mí</a></li>
-        <li><a href="projects.html">Proyectos</a></li>
-        <li><a href="experience.html">Experiencia</a></li>
-      </ul>
-      <a href="mailto:agromero@miuandes.cl" class="nav-cta">Contactar</a>
-    </div>
-  </nav>
-
-  <div class="page-header">
-    <h1>Combino datos y visión de negocio para diseñar soluciones de IA  y estadística avanzada.</h1>
-  </div>
-
-  <!-- BIO -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">¿Quién soy?</h2>
-    </div>
-    <div class="bio-grid fade-in">
-      <div class="bio-text">
-        <p>Soy Alonso Romero, Ingeniero Civil Industrial con mención en Ciencia de Datos de la Universidad de los Andes en Santiago de Chile.</p>
-        <p>Me interesa construir soluciones de IA aplicadas a problemas reales. Busco transformar datos en decisiones que generan impacto real.</p>
-        <p>He tenido la oportunidad de comenzar mi vida laboral en distintos contextos: desde la transformación digital a escala de holding hasta el análisis de innovación con impacto social y privado y la gestión de proyectos ágiles.</p>
-        <p>Busco oportunidades como ML Engineer, Data Scientist o Analista de Datos, y siempre estoy abierto a conversar con personas que quieran construir algo con impacto real.</p>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- EDUCACIÓN -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Educación</h2>
-    </div>
-    <div class="fade-in">
-      <div class="edu-card">
-        <div class="edu-header">
-          <div>
-            <div class="edu-institution">Universidad de los Andes</div>
-            <div class="edu-degree">Ingeniería Civil Industrial — Mención en Ciencia de Datos</div>
-          </div>
-          <div class="edu-period">Mar 2020 — May 2026</div>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="wordmark" href="index.html">Alonso G. Romero Sánchez
+                <span>Datos, contexto y decisiones.</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="projects.html">Proyectos</a>
+                <a href="experience.html">Experiencia</a>
+                <a href="about.html" aria-current="page">Sobre mí</a>
+                <a class="nav-contact" href="#contacto">Contacto</a>
+            </nav>
         </div>
-        <p class="edu-desc">Formación integral en ingeniería con énfasis en modelamiento, simulación, toma de decisiones bajo incertidumbre y sistemas de información. La mención en Ciencia de Datos profundizó en análisis y visualización de datos, machine learning, deep learning y transformación digital.<br> Además, realicé una concentración tecnológica en páginas web y un minor en Actividad física, deporte y salud. Durante mi formación participé en el centro de alumnos de la facultad y en actividades extraprogramáticas como Basketball, cursos de liderazgo y tutorías.<br>Esta etapa finalizó con la realización de una tesis en un diseño de control en aerogeneradores con aprendizaje por refuerzo profundo.</p>
-      </div>
+    </header>
+    <main id="contenido">
+        <header class="page-heading wrap">
+            <p class="eyebrow">Sobre mí</p>
+            <h1>Entre los datos y el impacto hay una decisión.<br>Ahí es donde me interesa trabajar.</h1>
+            <p class="lead">Utilizo datos, inteligencia artificial y optimización para comprender problemas complejos, evaluar alternativas y apoyar decisiones en contextos donde existen incertidumbre, restricciones y objetivos en conflicto.</p>
+        </header>
+        <section class="section wrap split">
+            <div>
+                <p class="eyebrow">Alonso G. Romero Sánchez</p>
+                <h2>Una mirada técnica,<br>con contexto de negocio.</h2>
+            </div>
+            <div class="prose">
+                <p>Soy ingeniero civil industrial en analítica de datos con interés en los problemas donde los datos por sí solos no son suficientes.</p>
+                <p>Me atraen los contextos donde existen incertidumbre, restricciones y alternativas que compiten entre sí. Por eso me interesan disciplinas como la ciencia de datos, la optimización y la evaluación de proyectos: todas buscan responder la misma pregunta, ¿qué decisión conviene tomar?</p>
+                <p>Mi experiencia combina análisis de datos, modelamiento y coordinación de proyectos. A través de ellos he explorado cómo transformar información en decisiones, particularmente en energía, operaciones y desarrollo de proyectos.</p>
+                <p>Actualmente me interesa seguir desarrollando soluciones que integren datos, inteligencia artificial y optimización para apoyar decisiones complejas en contextos donde la incertidumbre forma parte del problema.</p>
+            </div>
+        </section>
+        <section class="context-section">
+            <div class="wrap"><div class="section-intro"><p class="eyebrow">Habilidades</p>
+                <h2>Una base técnica.<br>Una mirada de negocio.</h2>
+                <p>Capacidades que he desarrollado durante mi formación y experiencia. Los proyectos muestran cómo las he aplicado.</p>
+            </div>
+            <div class="skill-rows">
+            <div>
+                <h3>Datos y estadística</h3>
+                <p>Análisis exploratorio, inferencia estadística, preparación de datos y visualización.</p>
+                <p class="small"><strong>Herramientas:</strong> SQL, Python, R, Excel, Power BI y KNIME.</p>
+            </div>
+            <div>
+                <h3>Modelamiento y optimización</h3>
+                <p>Machine Learning, Deep Learning, Reinforcement Learning y optimización.</p>
+                <p class="small"><strong>Herramientas:</strong> TensorFlow, scikit-learn, gymnasium, pulp.</p>
+            </div>
+            <div>
+                <h3>Negocio y proyectos</h3>
+                <p>Evaluación económica, análisis de negocio y gestión de proyectos con metodologías ágiles y predictivas.</p>
+                <p class="small"><strong>Herramientas:</strong> Jira, Confluence, MS Project, Trello y Bizagi.</p>
+            </div>
+        </div></div></section>
+        <section class="section wrap split">
+            <div>
+                <p class="eyebrow">Formación</p>
+                <h2>Ingeniería Civil Industrial<br>con Analítica de datos.</h2>
+            </div>
+            <div class="prose">
+                <h3>Universidad de los Andes · Chile</h3>
+                <p><br>Periodo: 2020–2026.</p>
+                <p>Formación integral en ingeniería con énfasis en modelamiento, simulación, toma de decisiones bajo incertidumbre y sistemas de información.</p>
+                <p>La mención en analítica de datos profundizó en: businees intelligence, deep learning y transformación digital. Con electivos en: analítica bayesiana,consultoría de datos y fundamentos de machine learnig.</p> 
+                <p>Complementé mi formación con una concentración tecnológica en Desarrollo de Aplicaciones Web y un minor en Actividad Física, Deporte y Salud.</p>
+                <details>
+                    <summary>Formación complementaria</summary>
+                    <ul class="plain-list">
+                        <li>Bootcamp Fundamentos de AWS - progama intensivo de Cloud Computing</li>
+                        <li>OpenCV Bootcamp - progama intensivo de Computer Vision</li>
+                        <li>Introduction PMI-CPMAI — curso introductorio de gestión de proyectos de IA.</li>
+                        <li>Fundamentals of Agile Project Management — PMI.</li>
+                        <li>Fundamentals of Predictive Project Management — PMI.</li>
+                        <li>Líderes con pensamiento estratégico - Uandes</li>
+                        <li>Trabajo en equipo en contextos complejos - Uandes</li>
+                    </ul>
+                </details>
+            </div>
+        </section>
+<section class="section wrap split ruled">
+    <div>
+        <p class="eyebrow">Fuera de los modelos</p>
+        <h2>También me mueve<br>la comunidad y el deporte.</h2>
     </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- SKILLS -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Stack técnico</h2>
-    </div>
-    <div class="skills-grid fade-in">
-      <div class="skill-category">
-        <div class="skill-category-title">🤖 IA &amp; Modelado</div>
-        <div class="skill-items">
-          <p>Diseño modelos y sistemas inteligentes en entornos reales que equilibran múltiples objetivos y restricciones.</p>
-          <span class="skill-item">Machine Learning</span>
-          <span class="skill-item">Deep Learning</span>
-          <span class="skill-item">(Deep) Reinforcement Learning</span>
-          <span class="skill-item">Optimización</span>
-          <span class="skill-item">Predicción</span>
-          <div class="skill-badges">
-            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=for-the-badge" alt="Python"/>
-            <img src="https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=fff&style=for-the-badge" alt="TensorFlow"/>
-            <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=fff&style=for-the-badge" alt="Scikit-Learn"/>
-            <img src="https://img.shields.io/badge/Stable--Baselines3-1D4E3F?style=for-the-badge" alt="Stable-Baselines3"/>
-            <img src="https://img.shields.io/badge/Gymnasium-1D4E3F?style=for-the-badge" alt="Gymnasium"/>
-            <img src="https://img.shields.io/badge/Optuna-1D4E3F?style=for-the-badge" alt="Optuna"/>
-          </div>
+    <div class="prose">
+        <p>El deporte, las actividades estudiantiles y el voluntariado han acompañado mi formación. Participé en el centro de alumnos, en tutorías, en actividades de básquetbol.</p>
+        <p>Actualmente soy golfista y participo como voluntariado en Python Chile.</p>
+        <p class="small">Idiomas: español (nativo), inglés (intermedio) y croata (básico).</p>
         </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-category-title">📊 Datos</div>
-        <div class="skill-items">
-          <p> Transformo datos en información útil para apoyar decisiones.</p>
-          <span class="skill-item">Data pipeline</span>
-          <span class="skill-item">Análisis Exploratorio de Datos</span>
-          <span class="skill-item">Visualización de Datos</span>
-          <span class="skill-item">Inteligencia de negocios</span>
-          <span class="skill-item">Modelamiento estadístico</span>
-          <span class="skill-item">Análisis Frecuentista y Bayesiano</span>
-          <div class="skill-badges">
-            <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=for-the-badge" alt="Python"/>
-            <img src="https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=fff&style=for-the-badge" alt="Pandas"/>
-            <img src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=fff&style=for-the-badge" alt="NumPy"/>
-            <img src="https://img.shields.io/badge/Matplotlib-1D4E3F?style=for-the-badge" alt="Matplotlib"/>
-            <img src="https://img.shields.io/badge/Seaborn-1D4E3F?style=for-the-badge" alt="Seaborn"/>
-            <img src="https://img.shields.io/badge/SQL-4479A1?logo=mysql&logoColor=fff&style=for-the-badge" alt="SQL"/>
-            <img src="https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=fff&style=for-the-badge" alt="Excel"/>
-          </div>
-        </div>
-      </div>
-      <div class="skill-category">
-        <div class="skill-category-title">💡 Negocio &amp; Gestión</div>
-        <div class="skill-items">
-          <p> Coordino iniciativas de innovación y metodologías ágiles.</p>
-          <span class="skill-item">Agile Scrum, Kanban</span>
-          <span class="skill-item">Evaluación económica</span>
-          <span class="skill-item">Análisis estratégico</span>
-          <span class="skill-item">Modelos de negocios</span>
-          <span class="skill-item">Transformación digital</span>
-          <span class="skill-item">CPMAI, CRISP-DM, MLops</span>
-          <div class="skill-badges">
-            <img src="https://img.shields.io/badge/Jira-0052CC?logo=jira&logoColor=fff&style=for-the-badge" alt="Jira"/>
-            <img src="https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=fff&style=for-the-badge" alt="Excel"/>
-            <img src="https://img.shields.io/badge/Microsoft%20Project-1D4E3F?style=for-the-badge" alt="Microsoft Project"/>
-            <img src="https://img.shields.io/badge/Trello-0079BF?logo=trello&logoColor=fff&style=for-the-badge" alt="Trello"/>
-            <img src="https://img.shields.io/badge/Bizagi-1D4E3F?style=for-the-badge" alt="Bizagi"/>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- CURSOS -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Cursos</h2>
-    </div>
-    <div class="courses-grid fade-in">
-      <div class="course-card">
-        <div>
-          <div class="course-name">Introduction PMI-CPMAI</div>
-          <div class="course-issuer">Gestión proyectos de IA</div>
-          <div class="course-institution">Cognilytica - PMI</div>
-        </div>
-      </div>
-      <div class="course-card">
-        <div>
-          <div class="course-name">Fundamentals of Agile Project Management</div>
-          <div class="course-issuer">Gestión de proyectos ágiles</div>
-          <div class="course-institution">PMI</div>
-        </div>
-      </div>
-      <div class="course-card">
-        <div>
-          <div class="course-name">Fundamentals of Predictive Project Management</div>
-          <div class="course-issuer">Gestión de proyectos</div>
-          <div class="course-institution">PMI</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- IDIOMAS -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Idiomas</h2>
-    </div>
-    <div class="lang-grid fade-in">
-      <div class="lang-card">
-        <div class="lang-name">Español</div>
-        <div class="lang-level">Nativo</div>
-      </div>
-      <div class="lang-card">
-        <div class="lang-name">Inglés</div>
-        <div class="lang-level">Nivel profesional</div>
-      </div>
-      <div class="lang-card">
-        <div class="lang-name">Croata</div>
-        <div class="lang-level">Nivel básico</div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider"/>
-
-  <!-- INTERESES -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Intereses</h2>
-    </div>
-    <div class="interests-row fade-in">
-      <div class="interest-pill">Robótica</div>
-      <div class="interest-pill">Energías renovables</div>
-      <div class="interest-pill">Minería e industria</div>
-      <div class="interest-pill">Finanzas</div>
-      <div class="interest-pill">Innovación</div>
-      <div class="interest-pill">Investigación aplicada</div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Alonso Romero Sánchez</p>
-    <span class="footer-philosophy">Problema → Modelo → Impacto</span>
-  </footer>
-
-  <script>
-    const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.1});
-    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-  </script>
-</body>
-</html>
+    </section>
+</main>
+<footer id="contacto" class="site-footer"><div class="wrap contact-grid"><div><p class="eyebrow">Sigamos la conversación</p><h2>¿Conversamos sobre datos<br>y decisiones?</h2></div><div class="contact-list"><a href="mailto:agromero@miuandes.cl"><span>Email</span>agromero@miuandes.cl ↗</a><a href="https://www.linkedin.com/in/agromeros/"><span>Trayectoria y conversación</span>LinkedIn ↗</a><a href="https://github.com/agromeros"><span>Código y documentación</span>GitHub ↗</a></div></div><div class="wrap footer-bottom"><span>© 2026 Alonso Romero Sánchez · Santiago, Chile</span><span>Comprender. Evaluar. Decidir.</span></div></footer></body></html>

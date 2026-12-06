@@ -1,230 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Proyectos — Alonso Romero, Ingeniero de IA</title>
-  <meta name="description" content="Proyectos de IA aplicada de Alonso Romero: control de turbinas eólicas con aprendizaje por refuerzo, análisis deportivo con visión por computadora y más. Problema, modelo e impacto medible."/>
-  <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://agromeros.github.io/projects.html"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root{--bg:#F7F5F1;--text:#1A1A18;--muted:#6B6B65;--accent:#1D4E3F;--accent-light:#E8F0ED;--border:#DDD9D0;--white:#FFFFFF;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 4rem;background:rgba(247,245,241,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
-    .nav-right{display:flex;align-items:center;gap:2.5rem;}
-    .nav-links{display:flex;gap:2rem;list-style:none;}
-    .nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;transition:color 0.2s;}
-    .nav-links a:hover,.nav-links a.active{color:var(--accent);}
-    .nav-cta{display:inline-block;padding:0.55rem 1.35rem;background:var(--accent);color:var(--white)!important;text-decoration:none;font-size:0.85rem;font-weight:500;border-radius:2px;transition:opacity 0.2s;}
-    .nav-cta:hover{opacity:0.88;}
-    .page-header{padding:10rem 4rem 4rem;max-width:1200px;margin:0 auto;border-bottom:1px solid var(--border);}
-    .page-header h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.15;letter-spacing:-0.02em;color:var(--text);margin-bottom:1rem;}
-    .page-header p{font-size:1.05rem;color:var(--muted);font-weight:300;line-height:1.7;}
-    section{max-width:1200px;margin:0 auto;padding:5rem 4rem;}
-    .section-header{margin-bottom:3rem;}
-    .section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-0.02em;color:var(--text);}
-    .divider{border:none;border-top:1px solid var(--border);margin:0 4rem;}
- 
-    /* PROJECT FULL */
-    .project-full{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:1.5rem;}
-    .project-full-header{padding:2.5rem 2.5rem 0;}
-    .project-full-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
-    .project-tag{display:inline-block;font-size:0.7rem;font-weight:500;color:var(--accent);background:var(--accent-light);padding:0.2rem 0.6rem;border-radius:2px;}
-    .project-gh-link{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:500;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:2px;transition:border-color 0.2s,color 0.2s;}
-    .project-gh-link:hover{border-color:var(--accent);color:var(--accent);}
-    .project-title{font-family:'DM Serif Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);letter-spacing:-0.02em;margin-bottom:1rem;line-height:1.3;}
-    .project-desc{font-size:0.95rem;color:var(--muted);font-weight:300;line-height:1.7;margin-bottom:1.75rem;max-width:800px;}
- 
-    /* METRICS BAND */
-    .metrics-band{background:var(--accent);padding:2rem 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;}
-    .metric-block{padding:0 1.5rem 0 0;}
-    .metric-block:first-child{padding-left:0;}
-    .metric-country{font-size:0.7rem;color:rgba(255,255,255,0.65);margin-bottom:0.25rem;}
-    .metric-value{font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;line-height:1;}
-    .metric-label{font-size:0.75rem;color:rgba(255,255,255,0.8);margin-top:0.3rem;line-height:1.4;}
- 
-    /* PROJECT BODY */
-    .project-full-body{padding:2.5rem;}
-    .project-section-title{font-size:0.85rem;font-weight:700;color:var(--accent);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border);}
-    .project-model{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;margin-bottom:2.5rem;}
-    .project-model-image{border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--white);}
-    .project-model-image img{width:100%;display:block;}
-    .project-model-text{font-size:0.9rem;color:var(--muted);line-height:1.7;}
-    .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-    .result-card{border:1px solid var(--border);border-radius:4px;padding:1.5rem;background:var(--bg);}
-    .result-card h4{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:1rem;color:var(--text);}
-    .result-card ul{list-style:none;display:flex;flex-direction:column;gap:0.9rem;}
-    .result-card li{font-size:0.9rem;color:var(--text);line-height:1.5;}
-    .result-card strong{color:var(--accent);}
-    .project-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem;}
-    .project-detail-block p{font-size:0.9rem;color:var(--muted);font-weight:300;line-height:1.7;}
-    .project-detail-block ul{list-style:none;display:flex;flex-direction:column;gap:0.4rem;}
-    .project-detail-block ul li{font-size:0.9rem;color:var(--muted);font-weight:300;padding-left:1rem;position:relative;}
-    .project-detail-block ul li::before{content:'—';position:absolute;left:0;color:var(--accent);font-size:0.8rem;}
-    .project-results-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
-    .project-results-list li{font-size:0.9rem;color:var(--muted);font-weight:300;line-height:1.7;padding-left:1rem;position:relative;}
-    .project-results-list li::before{content:'—';position:absolute;left:0;color:var(--accent);font-size:0.8rem;}
-    .project-result-image{margin-top:2rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--bg);}
-    .project-result-image img{width:100%;display:block;object-fit:cover;}
-    .project-image-caption{padding:0.9rem 1rem;font-size:0.8rem;color:var(--muted);border-top:1px solid var(--border);background:var(--white);}
-    /* COMING SOON */
-    .coming-soon{background:var(--white);border:1px dashed var(--border);border-radius:4px;padding:3rem;text-align:center;color:var(--muted);}
-    .coming-soon h3{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--text);margin-bottom:0.5rem;}
-    .coming-soon p{font-size:0.9rem;font-weight:300;}
- 
-    footer{border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;}
-    footer p{font-size:0.8rem;color:var(--muted);}
-    .footer-philosophy{font-family:'DM Serif Display',serif;font-style:italic;font-size:0.85rem;color:var(--accent);}
-    .fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
-    .fade-in.visible{opacity:1;transform:translateY(0);}
-    @media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.page-header{padding:8rem 1.5rem 3rem;}section{padding:4rem 1.5rem;}.divider{margin:0 1.5rem;}.metrics-band{grid-template-columns:repeat(2,1fr);gap:1.5rem;}.project-detail-grid{grid-template-columns:1fr;}footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem;}}
-  </style>
-</head>
-<body>
-
-  <nav>
-    <a href="index.html" class="nav-logo">Alonso Romero</a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="about.html">Sobre mí</a></li>
-        <li><a href="projects.html" class="active">Proyectos</a></li>
-        <li><a href="experience.html">Experiencia</a></li>
-      </ul>
-      <a href="mailto:agromero@miuandes.cl" class="nav-cta">Contactar</a>
-    </div>
-  </nav>
-
-  <div class="page-header">
-    <h1>Cada proyecto parte de un problema real y teermina con una solución de vanguardia.</h1>
-    <p>Predicción, clasificación, segmentación, detección, comprensión, generación y control aplicados a dominios donde una mala decisión cuesta caro.</p>
-  </div>
-
-  <!-- SECCIÓN: INVESTIGACIÓN APLICADA -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Investigación aplicada</h2>
-    </div>
-
-    <!-- PROJECT 1: TESIS -->
-    <div class="project-full fade-in">
-      <div class="project-full-header">
-        <div class="project-full-meta">
-          <span class="project-tag">Tesis de grado · 2026</span>
-          <span class="project-tag">Energía eólica</span>
-          <span class="project-tag">Predicción</span>
-          <span class="project-tag">Control</span>
-          <span class="project-tag">Agente - DRL</span>
-          <a href="https://github.com/agromeros/Hybrid-Pitch-Angle-Control-LSTMDRL-HAWT" target="_blank" class="project-gh-link">⌥ GitHub</a>
-        </div>
-        <h2 class="project-title">Control multiobjetivo del ángulo de paso en turbinas eólicas mediante un modelo híbrido de predicción y optimización</h2>
-      </div>
-
-      <div class="project-full-body">
-
-        <div class="project-section-title">Problema</div>
-
-        <p class="project-desc" style="margin-bottom:2.5rem;max-width:none;">
-          La velocidad del viento es estocástica: no se puede saber con certeza su disponibilidad. Los controladores tradicionales reaccionan al viento ya observado y suelen asumir comportamientos lineales, lo que limita su capacidad de operar bajo incertidumbre y equilibrar simultáneamente captura energética, estabilidad del rotor y desgaste mecánico.
-        </p>
-
-        <div class="project-section-title">Modelo</div>
-
-        <div class="project-model">
-
-          <div class="project-model-image">
-            <img src="Images\Projects\arquitectura_tesis.png" alt="Diagrama de la arquitectura híbrida LSTM y aprendizaje por refuerzo profundo (DDPG) para control de pitch en turbinas eólicas">
-          </div>
-
-          <div class="project-model-text">
-            Arquitectura híbrida que combina una red LSTM para anticipar la velocidad del viento y un agente DDPG que ajusta dinámicamente el ángulo de pitch, guiado por una función de recompensa multiobjetivo que equilibra captura energética, estabilidad operacional y desgaste mecánico.
-          </div>
-
-        </div>
-
-        <div class="project-section-title">Resultados</div>
-
-        <div class="results-grid">
-          <div class="result-card">
-            <h4>Caso Chile</h4>
-
-            <ul>
-              <li>⚡ Captura un <strong>20%</strong> más potencia que la observada en el escenario real.</li>
-
-              <li>🔄 Reduce un <strong>49%</strong> la variabilidad de la velocidad del rotor.</li>
-
-              <li>🎯 Reduce un <strong>93%</strong> el movimiento del controlador de paso (pitch controller).</li>
-
-              <li>📈 Alcanzó una eficiencia de <strong>806.635</strong>, superando tanto los datos reales como el modelo con acceso al viento real.</li>
-            </ul>
-          </div>
-
-          <div class="result-card">
-            <h4>Caso Suiza</h4>
-
-            <ul>
-              <li>⚡ Captura el <strong>97%</strong> de la potencia observada en el escenario real.</li>
-
-              <li>🔄 Reduce un <strong>72%</strong> la variabilidad de la velocidad del rotor.</li>
-
-              <li>🎯 Reduce un <strong>90%</strong> el movimiento del controlador de paso (pitch controller).</li>
-
-              <li>📈 Alcanzó una eficiencia de <strong>0.356</strong>, superando los datos reales y el modelo que ve el viento real.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <hr class="divider"/>
-
-  <!-- SECCIÓN: Proyectos Universitarios -->
-  <section>
-    <div class="section-header fade-in">
-      <h2 class="section-title">Universidad</h2>
-    </div>
-
-    <div style="background:var(--white);border:1px dashed var(--border);border-radius:4px;padding:2rem;">
-      <div class="project-full-meta">
-        <span class="project-tag">Business Analytics</span>
-        <span class="project-tag">Fundamentos de Machine Learning</span>
-        <span class="project-tag">Analítica bayesiana para negocios</span>
-        <span class="project-tag">Simulación</span>
-        <a href="https://github.com/Agromeros/ProyectosUniversitarios" target="_blank" class="project-gh-link">⌥ GitHub</a>
-      </div>
-      <h2 class="project-title">Proyectos Universitarios</h2>
-      
-      <div class="project-full-body">
-        <div class="project-section-title">Contexto</div>
-        <p class="project-desc" style="margin-bottom:2.5rem;max-width:none;">
-        Colección de proyectos desarrollados durante mis estudios universitarios, enfocados en diversas áreas de la ciencia de datos y el aprendizaje automático.
-        El propósito es mostrar las técnicas utilizadas, el razonamiento aplicado y los entregables desarrollados. Se conservan las versiones académicas y sus limitaciones conocidas. Los resultados guardados en informes y notebooks corresponden a las ejecuciones de esas entregas; preparar este portafolio no implicó volver a entrenar los modelos ni validar los simuladores.
-        </p>
-
-        <div class="project-section-title">Proyectos</div>
-        <ul class="project-desc" style="margin-bottom:2.5rem;max-width:none;padding-left:1.25rem;">
-            <li>Centro de llamadas con Amazon Athena. Consultas SQL y gráficos en Python para explorar tiempos de atención, tipos de desconexión y calidad de audio.</li>
-            <li>Fuga de clientes. Preparación de datos y comparación de seis clasificadores para identificar clientes con riesgo de abandonar una entidad financiera.</li>
-            <li>Segmentación de clientes. Implementación de K-Means, PCA y agrupamiento jerárquico para explorar perfiles según edad, ingresos y hábitos de gasto.</li>
-            <li>Delitos en Los Ángeles. Flujo ETL en KNIME y dashboard en Power BI para explorar incidentes por zona, horario y tipo.</li>
-            <li>Simulación del proceso del litio. Modelo de eventos discretos en FlexSim para representar etapas de producción, desde la extracción de salmuera hasta la obtención de productos y subproductos.</li>
-            <li>Regresión de superficies. Comparación de superficies lineales y polinómicas ajustadas mediante una implementación manual de descenso de gradiente.</li>
-            <li>Inferencia bayesiana. Comparación de proporciones de mujeres entre estudiantes y docentes mediante un modelo Beta-Binomial y simulación Monte Carlo en R.</li>
-          </ul>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 Alonso Romero Sánchez</p>
-    <span class="footer-philosophy">Problema → Modelo → Impacto</span>
-  </footer>
-
-  <script>
-    const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.1});
-    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-  </script>
-</body>
-</html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Proyectos de datos, IA y optimización — Alonso Romero</title>
+        <meta name="description" content="Casos de control eólico, SQL con Amazon Athena y visualización con Power BI. Problema, método, evidencia y limitaciones.">
+        <meta name="theme-color" content="#245C64">
+        <link rel="canonical" href="https://agromeros.github.io/projects.html">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Proyectos de datos, IA y optimización — Alonso Romero">
+        <meta property="og:description" content="Casos de control eólico, SQL con Amazon Athena y visualización con Power BI. Problema, método, evidencia y limitaciones.">
+        <meta property="og:url" content="https://agromeros.github.io/projects.html">
+        <meta property="og:locale" content="es_CL">
+        <meta name="twitter:card" content="summary">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <header class="site-header">
+            <div class="nav-wrap">
+                <a class="wordmark" href="index.html">Alonso Romero
+                    <span>Datos, contexto y decisiones.</span>
+                </a>
+                <nav aria-label="Navegación principal">
+                    <a href="index.html">Inicio</a>
+                    <a href="projects.html" aria-current="page">Proyectos</a>
+                    <a href="experience.html">Experiencia</a>
+                    <a href="about.html">Sobre mí</a>
+                    <a class="nav-contact" href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </header>
+        <main id="contenido">
+            <header class="page-heading wrap">
+                <p class="eyebrow">Proyectos universitarios</p>
+                <h1>De la pregunta al resultado.</h1>
+                <p class="lead">Una selección de trabajos para mostrar cómo abordo el análisis: qué problema estudio, qué construyo y qué se puede concluir.</p>
+            </header>
+            <div class="wrap">
+                <nav class="case-index" id="indice" aria-label="Índice de proyectos">
+                    <a href="#tesis">1 · Control eólico</a>
+                    <a href="#athena">2 · Centro de llamadas</a>
+                    <a href="#seguridad">3 · Incidentes urbanos</a>
+                    <a href="#otros">Otros trabajos</a>
+                </nav>
+                <article class="case" id="tesis">
+                    <div class="case-header">
+                        <p class="eyebrow">Caso 1 · Tesis de grado · 2026</p>
+                        <h2>Predecir el viento para estudiar mejores decisiones de control.</h2>
+                        <p class="lead">¿Puede una turbina eólica anticiparse a los cambios del viento y ajustar sus palas con mayor suavidad, manteniendo la generación de energía y mejorando la estabilidad del rotor?</p>
+                        <div class="project-skills">
+                            <p class="small"><strong>Herramientas:</strong> Python · TensorFlow · Gymnasium</p>
+                            <p class="small"><strong>Métodos:</strong> Deep Learning · Reinforcement Learning · Optimización multiobjetivo</p>
+                        </div>
+                    </div>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Problema y decisión</h3>
+                            <p>El ángulo de paso de las palas influye en el desempeño de una turbina. <br>El viento es estocástico y los controladores tradicionales suelen asumir linealidad en el sistema. <br> El trabajo estudia cómo ajustarlo, automáticamente, considerando varios objetivos, en lugar de evaluar únicamente la potencia.</p>
+                        </div>
+                        <div>
+                            <h3>Mi trabajo</h3>
+                            <p>Desarrollé una arquitectura híbrida: una red LSTM anticipa el viento y un agente DDPG utiliza esa predicción para ajustar el pitch mediante una función de recompensa multiobjetivo.</p>
+                        </div>
+                        <div>
+                            <h3>Datos y método</h3>
+                            <p>Trabajé con escenarios de Chile y Suiza. Combiné fuentes meteorológicas y operacionales. El escenario chileno incluye variables operacionales simuladas, mientras que el escenario suizo se basa en datos reales. La procedencia y el tratamiento se documentan en el repositorio.</p>
+                        </div>
+                        <div>
+                            <h3>Evaluación</h3>
+                            <p>La evaluación consideró tanto escenario real / simulado como escenarios ideales para entender cómo la incertidumbre en las predicciones afecta la toma de decisiones del controlador. Esto permitió analizar el impacto de la información disponible sobre el desempeño energético del sistema.</p>
+                        </div>
+                    </div>
+                    <figure class="architecture">
+                        <img src="Images/Projects/arquitectura_tesis.png" alt="Arquitectura de la tesis: predicción LSTM y controlador por aprendizaje por refuerzo DDPG" loading="lazy">
+                        <figcaption>Arquitectura del trabajo de tesis. Evaluación experimental; sin despliegue comercial.</figcaption>
+                    </figure>
+                    <div class="results">
+                        <div>
+                            <p class="eyebrow">Escenario Chile</p>
+                            <strong>+20 %</strong>
+                            <p>de potencia respecto de la referencia observada, en la evaluación reportada.</p>
+                        </div>
+                        <div>
+                            <p class="eyebrow">Escenario Suiza</p>
+                            <strong>97 %</strong>
+                            <p>de la potencia de la referencia observada, en la evaluación reportada.</p>
+                        </div>
+                    </div>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Qué aprendí del problema</h3>
+                            <p>El resultado no se interpreta con una sola cifra: potencia, variabilidad del rotor y movimiento del pitch deben examinarse en conjunto. El comportamiento también depende del escenario y de la referencia utilizada.</p>
+                        </div>
+                        <div>
+                            <h3>Alcance y límites</h3>
+                            <p>Los porcentajes corresponden al experimento de tesis, no a una mejora medida en una instalación comercial. Reducir el movimiento del pitch no demuestra por sí solo una extensión de la vida útil. Los supuestos, métricas y resultados completos están en la documentación.</p>
+                        </div>
+                    </div>
+                    <div class="case-end">
+                        <a class="text-link" href="https://github.com/agromeros/Hybrid-Pitch-Angle-Control-LSTMDRL-HAWT">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
+                        <a href="#indice">Volver al índice ↑</a>
+                    </div>
+                </article>
+                <article class="case" id="athena">
+                    <div class="case-header">
+                        <p class="eyebrow">Caso 2 · Proyecto Business Analytics</p>
+                        <h2>Explorar la operación de un centro de llamadas.</h2>
+                        <p class="lead">Organizar preguntas operacionales y responderlas con consultas y visualizaciones.</p>
+                        <div class="project-skills"><p class="small"><strong>Herramientas:</strong> SQL · Amazon Athena · Python</p>
+                            <p class="small"><strong>Aplicación:</strong> Consultas, agregación de registros y visualización de indicadores operacionales.</p>
+                        </div>
+                    </div>
+                    <div class="case-grid"><div>
+                        <h3>Pregunta</h3>
+                        <p>¿Cómo se distribuyen los tiempos de atención, los tipos de desconexión y la calidad de audio en los registros disponibles?</p>
+                    </div>
+                    <div>
+                        <h3>Trabajo presentado</h3>
+                        <p>Consultas SQL en Amazon Athena y gráficos en Python para explorar los registros y sus dimensiones operacionales.</p>
+                    </div>
+                    <div>
+                        <h3>Método y entregable</h3>
+                        <p>La combinación de consultas y visualizaciones permite examinar agregaciones y comparar categorías. El repositorio reúne el trabajo académico para revisar el procedimiento y los resultados de la entrega.</p>
+                    </div>
+                    <div>
+                        <h3>Alcance de la conclusión</h3>
+                        <p>Es un análisis exploratorio: sirve para formular preguntas y localizar aspectos que requieren revisión. No demuestra que una intervención haya mejorado la atención ni atribuye causalidad a las asociaciones observadas.</p>
+                    </div>
+                    <div class="case-end">
+                        <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
+                        <a href="#indice">Volver al índice ↑</a>
+                    </div>
+                </article>
+                <article class="case" id="seguridad">
+                    <div class="case-header">
+                        <p class="eyebrow">Caso 3 · Proyecto Business Analytics</p>
+                        <h2>Leer patrones territoriales en datos de incidentes.</h2>
+                        <p class="lead">Un flujo de preparación y visualización para explorar dónde, cuándo y qué se registra.</p>
+                        <div class="project-skills"><p class="small"><strong>Herramientas:</strong> KNIME · Power BI</p>
+                            <p class="small"><strong>Aplicación:</strong> ETL, análisis exploratorio y visualización territorial y temporal.</p>
+                        </div>
+                    </div>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Pregunta</h3>
+                            <p>¿Cómo varían los incidentes registrados en Los Ángeles según la zona, el horario y el tipo?</p>
+                        </div>
+                        <div>
+                            <h3>Trabajo presentado</h3>
+                            <p>Un flujo ETL en KNIME y un dashboard en Power BI para preparar los datos y explorar sus patrones.</p>
+                        </div>
+                        <div>
+                            <h3>Método y entregable</h3>
+                            <p>El flujo organiza los registros para su análisis; el dashboard permite examinar las dimensiones territoriales y temporales. Los materiales de la entrega se conservan en el repositorio.</p>
+                        </div>
+                        <div>
+                            <h3>Alcance de la conclusión</h3>
+                            <p>Los registros describen incidentes reportados, no todo lo que ocurre en la ciudad. Las comparaciones requieren considerar cobertura y calidad del registro; no prueban causas ni efectos de políticas de seguridad.</p>
+                        </div>
+                    </div>
+                    <div class="case-end"><a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
+                        <a href="#indice">Volver al índice ↑</a>
+                    </div>
+                </article>
+                <section class="section" id="otros">
+                    <p class="eyebrow">Otros trabajos</p>
+                    <h2>Más preguntas exploradas.</h2>
+                    <p class="reading">Trabajos de formación conservados en su versión académica. Esta presentación no implica un nuevo entrenamiento de los modelos ni una validación adicional de los simuladores.</p>
+                    <div class="archive">
+                        <details>
+                            <summary>Fuga de clientes - Business Analytics </summary>
+                            <p>Preparación de datos y comparación de seis clasificadores para estudiar riesgo de abandono en una entidad financiera.</p>
+                            <p class="small">Revisar el tratamiento del desbalance y la evaluación antes de interpretar un resultado como desempeño operativo.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                        </details>
+                        <details>
+                            <summary>Segmentación de clientes - Fundamentos de Machine Learning </summary>
+                            <p>K-Means, PCA y agrupamiento jerárquico para explorar perfiles según edad, ingresos y hábitos de gasto.</p>
+                            <p class="small">Los grupos dependen de las variables y del preprocesamiento; no son categorías naturales de clientes.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                        </details>
+                        <details>
+                            <summary>Simulación del proceso del litio</summary>
+                            <p>Modelo de eventos discretos en FlexSim para representar etapas de producción, productos y subproductos.</p>
+                            <p class="small">Una representación académica del proceso, no un gemelo digital validado de una planta.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                        </details>
+                        <details>
+                            <summary>Regresión de superficies - Fundamentos de Machine Learning </summary>
+                            <p>Comparación de superficies lineales y polinómicas con una implementación manual de descenso de gradiente.</p>
+                            <p class="small">Trabajo para explorar ajuste y optimización; el error de entrenamiento no basta para evaluar generalización.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                        </details>
+                        <details>
+                            <summary>Inferencia bayesiana - Analítica Bayesiana para Negocios</summary>
+                            <p>Modelo Beta-Binomial y simulación Monte Carlo en R para comparar proporciones de mujeres entre estudiantes y docentes.</p>
+                            <p class="small">La interpretación depende de los datos, los supuestos y la distribución previa.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                        </details>
+                    </div>
+                </section>
+            </div>
+        </main>
