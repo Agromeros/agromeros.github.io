@@ -51,7 +51,9 @@
                     <div class="case-header">
                         <p class="eyebrow">Caso 1 · Tesis de grado · 2026</p>
                         <h2>Predecir el viento para estudiar mejores decisiones de control.</h2>
-                        <p class="lead">¿Puede una turbina eólica anticiparse a los cambios del viento y ajustar sus palas con mayor suavidad, manteniendo la generación de energía y mejorando la estabilidad del rotor?</p>
+                        <p class="lead">
+                            ¿Puede una turbina eólica anticiparse a los cambios del viento y ajustar sus palas con mayor suavidad, manteniendo la generación de energía y mejorando la estabilidad del rotor?
+                        </p>
                         <div class="project-skills">
                             <p class="small"><strong>Herramientas:</strong> Python · TensorFlow · Gymnasium</p>
                             <p class="small"><strong>Métodos:</strong> Deep Learning · Reinforcement Learning · Optimización multiobjetivo</p>
@@ -60,51 +62,86 @@
                     <div class="case-grid">
                         <div>
                             <h3>Problema y decisión</h3>
-                            <p>El ángulo de paso de las palas influye en el desempeño de una turbina. <br>El viento es estocástico y los controladores tradicionales suelen asumir linealidad en el sistema. <br> El trabajo estudia cómo ajustarlo, automáticamente, considerando varios objetivos, en lugar de evaluar únicamente la potencia.</p>
+                            <p>
+                                El viento es estocástico y los controladores tradicionales suelen asumir linealidad en el sistema.<br> El control del ángulo de paso (pitch angle control) es el componente con mayor impacto en la eficiencia y seguridad de un aerogenerador. <br>El trabajo estudia cómo ajustarlo automáticamente, considerando varios objetivos, en lugar de evaluar únicamente la potencia.
+                            </p>
                         </div>
                         <div>
                             <h3>Mi trabajo</h3>
-                            <p>Desarrollé una arquitectura híbrida: una red LSTM anticipa el viento y un agente DDPG utiliza esa predicción para ajustar el pitch mediante una función de recompensa multiobjetivo.</p>
+                            <p>
+                                Desarrollé una arquitectura híbrida: una red LSTM predice el viento
+                                y un agente DDPG utiliza esa información para ajustar el pitch.
+                                La recompensa combina potencia, desviación de la velocidad del rotor
+                                respecto de una referencia y penalización de los cambios del pitch.
+                            </p>
                         </div>
                         <div>
-                            <h3>Datos y método</h3>
-                            <p>Trabajé con escenarios de Chile y Suiza. Combiné fuentes meteorológicas y operacionales. El escenario chileno incluye variables operacionales simuladas, mientras que el escenario suizo se basa en datos reales. La procedencia y el tratamiento se documentan en el repositorio.</p>
+                            <h3>Datos y entorno</h3>
+                            <p>
+                                Trabajé con datos de Taltal, Chile, y Taggenberg, Suiza.<br>
+                                El caso chileno incorpora velocidad del rotor y pitch simulados.
+                                El suizo utiliza registros operacionales y datos meteorológicos,
+                                incluyendo estimaciones meteorológicas. 
+                                <br>En ambos casos, las respuestas a las acciones del agente se estiman con un modelo basado en datos.
+                            </p>
                         </div>
                         <div>
-                            <h3>Evaluación</h3>
-                            <p>La evaluación consideró tanto escenario real / simulado como escenarios ideales para entender cómo la incertidumbre en las predicciones afecta la toma de decisiones del controlador. Esto permitió analizar el impacto de la información disponible sobre el desempeño energético del sistema.</p>
+                            <h3>Cómo interpretar las referencias</h3>
+                            <p>
+                                La comparación central de la tesis responde a una pregunta:
+                                ¿cómo cambia el desempeño del controlador al usar viento predicho
+                                en lugar de viento conocido? <br>
+                                Para estudiarlo, evalué el modelo propuesto con un controlador de referencia que conoce el viento real del instante evaluado —escenario oráculo—, equivalente a disponer de una predicción sin error para ese instante.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Hallazgo</h3>
+                            <p>
+                                Los resultados sugieren que mejorar el pronóstico en Suiza podría acercar la potencia del controlador a la del escenario oráculo. Sin embargo, una predicción más precisa no necesariamente mejora todos los objetivos: capturar más fluctuaciones del viento podría exigir ajustes de pitch mayores. <br>
+                                Asimismo, en Chile, una representación más fiel de la dinámica del rotor y de los actuadores del pitch permitiría explorar cómo responde el agente a restricciones operacionales más realistas. Esto ayudaría a evaluar si los ajustes suaves observados se mantienen y qué cambios necesita el controlador para equilibrar potencia, estabilidad del rotor y movimiento de las palas.<br>
+                                Ambos escenarios plantean una línea de trabajo: estudiar cómo la calidad del pronóstico y la fidelidad del entorno de simulación influyen en el equilibrio entre aprovechar el recurso eólico y mantener un control suave de las palas.
+                            </p>
                         </div>
                     </div>
                     <figure class="architecture">
                         <img src="Images/Projects/arquitectura_tesis.png" alt="Arquitectura de la tesis: predicción LSTM y controlador por aprendizaje por refuerzo DDPG" loading="lazy">
                         <figcaption>Arquitectura del trabajo de tesis. Evaluación experimental; sin despliegue comercial.</figcaption>
                     </figure>
-                    <div class="results">
-                        <div>
-                            <p class="eyebrow">Escenario Chile</p>
-                            <strong>+20 %</strong>
-                            <p>de potencia respecto de la referencia observada, en la evaluación reportada.</p>
-                        </div>
-                        <div>
-                            <p class="eyebrow">Escenario Suiza</p>
-                            <strong>97 %</strong>
-                            <p>de la potencia de la referencia observada, en la evaluación reportada.</p>
-                        </div>
-                    </div>
-                    <div class="case-grid">
-                        <div>
-                            <h3>Hallazgo</h3>
-                            <p>La información futura tiene un impacto relevante sobre las decisiones de control, pero los beneficios dependen de la calidad de la predicción y de las condiciones operacionales evaluadas.</p>
-                        </div>
-                        <div>
-                            <h3>Qué aprendí del problema</h3>
-                            <p>El resultado no se interpreta con una sola cifra: potencia, variabilidad del rotor y movimiento del pitch deben examinarse en conjunto. El comportamiento también depende del escenario y de la referencia utilizada.</p>
-                        </div>
-                        <div>
-                            <h3>Alcance y límites</h3>
-                            <p>Los porcentajes corresponden al experimento de tesis, no a una mejora medida en una instalación comercial. Reducir el movimiento del pitch no demuestra por sí solo una extensión de la vida útil. Los supuestos, métricas y resultados completos están en la documentación.</p>
-                        </div>
-                    </div>
+                    <h3>Resultados frente al oráculo</h3>
+                    <table aria-describedby="tesis-resultados-descripcion">
+                        <caption>LSTM + DDPG con viento predicho frente a DDPG con viento conocido.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicador</th>
+                                <th scope="col">Chile</th>
+                                <th scope="col">Suiza</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Potencia media conservada</th>
+                                <td><strong>95,2 %</strong></td>
+                                <td><strong>71,6 %</strong></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Variación de la dispersión del rotor entre episodios</th>
+                                <td><strong>+2,4 %</strong></td>
+                                <td><strong>−40,5 %</strong></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Variación del cambio medio solicitado del pitch</th>
+                                <td><strong>−57,6 %</strong></td>
+                                <td><strong>−76,9 %</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p id="tesis-resultados-descripcion">
+                        En Chile, el modelo conserva casi toda la potencia del oráculo con ajustes
+                        de pitch menores debido al buen pronóstico del viento a pesar de las simulaciones operacionales.<br>
+                        En Suiza, reduce también la dispersión del rotor, con una
+                        mayor pérdida de potencia debido a la menor calidad del pronóstico. Los signos indican aumento (+) o reducción (−);
+                        ≈ identifica variaciones calculadas con valores redondeados.
+                    </p>
                     <div class="case-end">
                         <a class="text-link" href="https://github.com/agromeros/Hybrid-Pitch-Angle-Control-LSTMDRL-HAWT">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
                         <a href="#indice">Volver al índice ↑</a>

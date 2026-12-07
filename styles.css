@@ -1089,3 +1089,125 @@ details p {
         break-inside:avoid
     }
 }
+
+/* Resultados de tesis: estilos limitados a este proyecto. */
+#tesis .thesis-scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px 0;
+}
+
+#tesis .thesis-scenario {
+    background: var(--wash);
+    padding: 24px;
+    min-width: 0;
+}
+
+#tesis .thesis-scenario h4 {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+    color: var(--petrol);
+}
+
+#tesis table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#tesis caption {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+#tesis th,
+#tesis td {
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+}
+
+#tesis th:first-child {
+    text-align: left;
+    width: 48%;
+}
+
+#tesis tbody th {
+    font-weight: 500;
+}
+
+#tesis .thesis-scenario > p {
+    font-size: .93rem;
+    margin-top: 20px;
+}
+
+#tesis .thesis-method {
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+}
+
+#tesis .thesis-method summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#tesis .thesis-method li {
+    margin: 12px 0;
+}
+
+@media (max-width: 900px) {
+    #tesis .thesis-scenarios {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    #tesis .thesis-scenario {
+        padding: 16px 10px;
+    }
+
+    #tesis th,
+    #tesis td {
+        padding: 10px 4px;
+    }
+}
+
+/* Porcentajes destacados: tres indicadores por escenario. */
+#tesis .thesis-percentages {
+    margin: 0;
+}
+
+#tesis .thesis-percentages > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+#tesis .thesis-percentages dt {
+    font-size: .9rem;
+    line-height: 1.45;
+}
+
+#tesis .thesis-percentages dd {
+    margin: 0;
+    color: var(--petrol);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+    #tesis .thesis-percentages > div {
+        gap: 8px;
+    }
+
+    #tesis .thesis-percentages dd {
+        font-size: 1.6rem;
+    }
+}
