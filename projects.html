@@ -149,33 +149,83 @@
                 </article>
                 <article class="case" id="athena">
                     <div class="case-header">
-                        <p class="eyebrow">Caso 2 · Proyecto Business Analytics</p>
-                        <h2>Explorar la operación de un centro de llamadas.</h2>
-                        <p class="lead">Organizar preguntas operacionales y responderlas con consultas y visualizaciones.</p>
-                        <div class="project-skills"><p class="small"><strong>Herramientas:</strong> SQL · Amazon Athena · Python</p>
-                            <p class="small"><strong>Aplicación:</strong> Consultas, agregación de registros y visualización de indicadores operacionales.</p>
+                        <p class="eyebrow">Caso 2 · Proyecto universitario · Business Analytics</p>
+                        <h2>Entender dónde revisar la operación de un centro de llamadas.</h2>
+                        <p class="lead">
+                            ¿Qué diferencias entre los flujos de atención permiten identificar dónde
+                            investigar posibles problemas de calidad técnica y tiempos de procesamiento?
+                        </p>
+                        <div class="project-skills">
+                            <p class="small"><strong>Herramientas:</strong> Amazon Athena · SQL · Python · Google Colab</p>
+                            <p class="small"><strong>Métodos:</strong> Análisis exploratorio · Consultas relacionales · Agregación de indicadores · Segmentación operacional · Visualización de datos</p>
                         </div>
                     </div>
-                    <div class="case-grid"><div>
-                        <h3>Pregunta</h3>
-                        <p>¿Cómo se distribuyen los tiempos de atención, los tipos de desconexión y la calidad de audio en los registros disponibles?</p>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Problema y decisión</h3>
+                            <p>
+                                Los registros de un centro de llamadas describen conversaciones,
+                                participantes, sesiones y etapas de atención. El desafío era convertir
+                                esa información en indicadores para orientar la revisión de procesos:
+                                qué flujos examinar, qué diferencias investigar y qué información
+                                adicional se necesita antes de proponer cambios.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Mi trabajo</h3>
+                            <p>
+                                Dentro de un equipo de tres integrantes, desarrollé consultas SQL
+                                para explorar tiempos asociados a los flujos, calidad técnica por
+                                tipo de segmento y patrones de transferencia. Propuse un indicador
+                                de tiempos por flujo y segmento, y realicé un análisis del R-Factor
+                                según el tipo de flujo y su motivo de salida.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Datos y entorno</h3>
+                            <p>
+                                Trabajé con una base de datos de conversaciones telefónicas proporcionada
+                                por el curso de Business Analytics y consultada mediante Amazon Athena.
+                                El modelo relacional incluía información sobre flujos, segmentos, tiempos,
+                                motivos de salida y métricas de calidad técnica del audio. Utilicé Python
+                                en Google Colab para visualizar los resultados.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Cómo interpretar las referencias</h3>
+                            <p>
+                                Comparé categorías de la operación: flujos entrantes y salientes,
+                                tipos de segmento y motivos de salida. Los valores describen diferencias
+                                entre los grupos consultados; no representan mejoras obtenidas tras una
+                                intervención. La calidad técnica del audio tampoco equivale, por sí sola,
+                                a satisfacción del cliente.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Hallazgo</h3>
+                            <p>
+                                El análisis mostró diferencias de calidad técnica entre flujos de atención
+                                y motivos de salida. Los flujos entrantes que terminaban en transferencia
+                                destacaron como un punto de interés para investigar. Esto permitió pasar
+                                de una descripción general de las llamadas a preguntas concretas sobre
+                                qué procesos revisar y qué información adicional sería necesaria para
+                                proponer mejoras.
+
+                                Este análisis permitió identificar los flujos entrantes que terminaban en transferencia como un foco de revisión por su menor R-Factor promedio. Así, contribuí a orientar las recomendaciones del equipo hacia procesos específicos, con evidencia que permitía justificar dónde profundizar.
+                            </p>
+                        </div>
                     </div>
-                    <div>
-                        <h3>Trabajo presentado</h3>
-                        <p>Consultas SQL en Amazon Athena y gráficos en Python para explorar los registros y sus dimensiones operacionales.</p>
-                    </div>
-                    <div>
-                        <h3>Método y entregable</h3>
-                        <p>La combinación de consultas y visualizaciones permite examinar agregaciones y comparar categorías. El repositorio reúne el trabajo académico para revisar el procedimiento y los resultados de la entrega.</p>
-                    </div>
-                    <div>
-                        <h3>Hallazgo</h3>
-                        <p>El análisis permitió identificar diferencias significativas entre categorías de llamadas y patrones de desconexión que justificaban análisis posteriores.</p>
-                    </div>
-                    <div>
-                        <h3>Alcance de la conclusión</h3>
-                        <p>Es un análisis exploratorio: sirve para formular preguntas y localizar aspectos que requieren revisión. No demuestra que una intervención haya mejorado la atención ni atribuye causalidad a las asociaciones observadas.</p>
-                    </div>
+                    <figure class="architecture">
+                        <img src="Images/Projects/athena_r_factor.png"
+                            alt="R-Factor promedio por flujo y motivo de salida: los flujos entrantes con transferencia presentan el menor promedio observado. La combinación saliente con transferencia no tiene observaciones en el resultado."
+                            loading="lazy">
+                        <figcaption>
+                            Calidad técnica del audio según flujo y motivo de salida. Visualización
+                            original del proyecto universitario. La combinación de flujo saliente y
+                            transferencia no aparece en los resultados consultados; el cero del gráfico
+                            no representa una medición de calidad.
+                        </figcaption>
+                    </figure>
                     <div class="case-end">
                         <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
                         <a href="#indice">Volver al índice ↑</a>
@@ -183,36 +233,83 @@
                 </article>
                 <article class="case" id="seguridad">
                     <div class="case-header">
-                        <p class="eyebrow">Caso 3 · Proyecto Business Analytics</p>
-                        <h2>Leer patrones territoriales en datos de incidentes.</h2>
-                        <p class="lead">Un flujo de preparación y visualización para explorar dónde, cuándo y qué se registra.</p>
-                        <div class="project-skills"><p class="small"><strong>Herramientas:</strong> KNIME · Power BI</p>
-                            <p class="small"><strong>Aplicación:</strong> ETL, análisis exploratorio y visualización territorial y temporal.</p>
+                        <p class="eyebrow">Caso 3 · Proyecto universitario · Business Analytics · 2025</p>
+                        <h2>Entender qué delitos se registran y cómo explorar sus patrones.</h2>
+                        <p class="lead">
+                            ¿Qué revelan los tipos de delitos y las armas reportadas sobre los aspectos
+                            de la seguridad pública que conviene investigar en Los Ángeles?
+                        </p>
+                        <div class="project-skills">
+                            <p class="small"><strong>Herramientas:</strong> KNIME · Power BI</p>
+                            <p class="small"><strong>Métodos:</strong> ETL · Análisis exploratorio · Indicadores descriptivos · Visualización de datos</p>
                         </div>
                     </div>
                     <div class="case-grid">
                         <div>
-                            <h3>Pregunta</h3>
-                            <p>¿Cómo varían los incidentes registrados en Los Ángeles según la zona, el horario y el tipo?</p>
+                            <h3>Problema y decisión</h3>
+                            <p>
+                                El equipo debía transformar registros de delitos en un reporte que
+                                facilitara su exploración. El desafío era organizar la información
+                                y seleccionar indicadores para identificar qué fenómenos merecían
+                                un análisis más detallado antes de proponer medidas de prevención.
+                            </p>
                         </div>
                         <div>
-                            <h3>Trabajo presentado</h3>
-                            <p>Un flujo ETL en KNIME y un dashboard en Power BI para preparar los datos y explorar sus patrones.</p>
+                            <h3>Mi aporte al equipo</h3>
+                            <p>
+                                En un equipo de tres integrantes, desarrollé tres indicadores:
+                                tipos de armas reportadas, distribución de los tipos de delitos
+                                y evolución anual del uso de armas. Estos análisis conformaron
+                                la categoría de indicadores delictivos del reporte en Power BI,
+                                complementando las perspectivas temporales, demográficas y geográficas
+                                elaboradas por mis compañeros.
+                            </p>
                         </div>
                         <div>
-                            <h3>Método y entregable</h3>
-                            <p>El flujo organiza los registros para su análisis; el dashboard permite examinar las dimensiones territoriales y temporales. Los materiales de la entrega se conservan en el repositorio.</p>
+                            <h3>Datos y entorno</h3>
+                            <p>
+                                El proyecto utilizó bases de delitos reportados y arrestos en Los Ángeles,
+                                California, obtenidas desde Kaggle, con registros desde 2020 hasta el corte
+                                de la entrega de marzo de 2025. Como equipo, trabajamos con un flujo ETL
+                                en KNIME para integrar y transformar datos, tratar valores faltantes
+                                y preparar el reporte en Power BI.
+                            </p>
                         </div>
                         <div>
-                            <h3>Hallazgo</h3>
-                            <p>El análisis mostró concentraciones territoriales y temporales diferenciadas según tipo de incidente.</p>
-                        </div>
-                        <div>
-                            <h3>Alcance de la conclusión</h3>
-                            <p>Los registros describen incidentes reportados, no todo lo que ocurre en la ciudad. Las comparaciones requieren considerar cobertura y calidad del registro; no prueban causas ni efectos de políticas de seguridad.</p>
+                            <h3>Cómo interpretar las referencias</h3>
+                            <p>
+                                Los indicadores comparan categorías y períodos dentro de los registros
+                                analizados. Describen delitos reportados, no la probabilidad individual
+                                de sufrir un delito. Una categoría de arma no reportada tampoco demuestra
+                                ausencia de armas, y las diferencias anuales requieren considerar
+                                la cobertura de cada período.
+                            </p>
                         </div>
                     </div>
-                    <div class="case-end"><a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
+                    <figure class="architecture">
+                        <img src="Images/Projects/los_angeles_tipos_delitos.png"
+                            alt="Distribución porcentual por tipo de delito en el reporte: el robo de vehículos encabeza las categorías mostradas, seguido de agresión simple."
+                            loading="lazy">
+                        <figcaption>
+                            Distribución por tipo de delito, uno de los tres indicadores que desarrollé
+                            para el proyecto grupal. Visualización original de la entrega universitaria;
+                            los porcentajes corresponden al reporte analizado.
+                        </figcaption>
+                    </figure>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Qué aportó este análisis</h3>
+                            <p>
+                                El robo de vehículos encabezó las categorías mostradas. Mi aporte permitió
+                                complementar las preguntas sobre dónde y cuándo se registran los delitos
+                                con una perspectiva sobre qué hechos predominan. Esto dio al equipo una
+                                base para formular propuestas de prevención más específicas, cuya eficacia
+                                no fue evaluada en el proyecto.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="case-end">
+                        <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
                         <a href="#indice">Volver al índice ↑</a>
                     </div>
                 </article>

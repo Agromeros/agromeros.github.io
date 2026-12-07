@@ -590,6 +590,11 @@ details p {
     gap:30px 46px
 }
 
+/* El último bloque sin pareja ocupa las dos columnas disponibles. */
+.case-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .case-grid h3 {
     font-size:.84rem;
     color:var(--petrol);
