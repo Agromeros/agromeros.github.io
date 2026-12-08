@@ -52,7 +52,8 @@
                         <p class="eyebrow">Caso 1 · Tesis de grado · 2026</p>
                         <h2>Predecir el viento para estudiar mejores decisiones de control.</h2>
                         <p class="lead">
-                            ¿Puede una turbina eólica anticiparse a los cambios del viento y ajustar sus palas con mayor suavidad, manteniendo la generación de energía y mejorando la estabilidad del rotor?
+                            ¿Qué equilibrio puede alcanzar un controlador entre potencia, dispersión del rotor y suavidad
+                            del ajuste de las palas cuando utiliza predicciones del viento?
                         </p>
                         <div class="project-skills">
                             <p class="small"><strong>Herramientas:</strong> Python · TensorFlow · Gymnasium</p>
@@ -63,7 +64,9 @@
                         <div>
                             <h3>Problema y decisión</h3>
                             <p>
-                                El viento es estocástico y los controladores tradicionales suelen asumir linealidad en el sistema.<br> El control del ángulo de paso (pitch angle control) es el componente con mayor impacto en la eficiencia y seguridad de un aerogenerador. <br>El trabajo estudia cómo ajustarlo automáticamente, considerando varios objetivos, en lugar de evaluar únicamente la potencia.
+                                El viento cambia y su predicción tiene errores. Ajustar el ángulo de paso de las palas
+                                —pitch— exige equilibrar la potencia con el comportamiento del rotor y la intensidad de las
+                                acciones de control. Estudié ese compromiso en un entorno experimental.
                             </p>
                         </div>
                         <div>
@@ -95,11 +98,24 @@
                             </p>
                         </div>
                         <div>
-                            <h3>Hallazgo</h3>
+                            <h3>Evaluación del pronóstico</h3>
                             <p>
-                                Los resultados sugieren que mejorar el pronóstico en Suiza podría acercar la potencia del controlador a la del escenario oráculo. Sin embargo, una predicción más precisa no necesariamente mejora todos los objetivos: capturar más fluctuaciones del viento podría exigir ajustes de pitch mayores. <br>
-                                Asimismo, en Chile, una representación más fiel de la dinámica del rotor y de los actuadores del pitch permitiría explorar cómo responde el agente a restricciones operacionales más realistas. Esto ayudaría a evaluar si los ajustes suaves observados se mantienen y qué cambios necesita el controlador para equilibrar potencia, estabilidad del rotor y movimiento de las palas.<br>
-                                Ambos escenarios plantean una línea de trabajo: estudiar cómo la calidad del pronóstico y la fidelidad del entorno de simulación influyen en el equilibrio entre aprovechar el recurso eólico y mantener un control suave de las palas.
+                                La metodología documenta una división temporal de 60 % para entrenamiento,
+                                20 % para validación y 20 % para prueba. Las variantes LSTM seleccionadas
+                                reportaron R² de 0,927 en Chile y 0,283 en Suiza, con MAE de 1,17 y
+                                0,85 m/s, respectivamente. El mayor R² en Chile indica una mejor
+                                representación de la variabilidad de su serie; el MAE absoluto menor
+                                en Suiza no implica un mejor pronóstico entre series diferentes.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Interpretación y próximos pasos</h3>
+                            <p>
+                                En Suiza, los resultados motivan explorar si un mejor pronóstico reduce la brecha de potencia
+                                frente al oráculo y cómo cambia el esfuerzo de control. En Chile, el siguiente paso es
+                                evaluar si los ajustes suaves se mantienen al representar con mayor fidelidad el rotor y los
+                                actuadores del pitch. Son hipótesis para nuevos experimentos: los casos actuales también
+                                difieren en datos y condiciones operacionales.
                             </p>
                         </div>
                     </div>
@@ -125,22 +141,21 @@
                             </tr>
                             <tr>
                                 <th scope="row">Variación de la dispersión del rotor entre episodios</th>
-                                <td><strong>+2,4 %</strong></td>
-                                <td><strong>−40,5 %</strong></td>
+                                <td><strong>≈ +2,4 %</strong></td>
+                                <td><strong>≈ −40,5 %</strong></td>
                             </tr>
                             <tr>
                                 <th scope="row">Variación del cambio medio solicitado del pitch</th>
-                                <td><strong>−57,6 %</strong></td>
-                                <td><strong>−76,9 %</strong></td>
+                                <td><strong>≈ −57,6 %</strong></td>
+                                <td><strong>≈ −76,9 %</strong></td>
                             </tr>
                         </tbody>
                     </table>
                     <p id="tesis-resultados-descripcion">
-                        En Chile, el modelo conserva casi toda la potencia del oráculo con ajustes
-                        de pitch menores debido al buen pronóstico del viento a pesar de las simulaciones operacionales.<br>
-                        En Suiza, reduce también la dispersión del rotor, con una
-                        mayor pérdida de potencia debido a la menor calidad del pronóstico. Los signos indican aumento (+) o reducción (−);
-                        ≈ identifica variaciones calculadas con valores redondeados.
+                        En Chile, el modelo conservó casi toda la potencia del oráculo con ajustes de pitch menores;
+                        en Suiza, disminuyeron también la dispersión del rotor y la potencia. La comparación permitió
+                        hacer explícito el compromiso entre los tres objetivos. Los signos indican aumento (+) o
+                        reducción (−); ≈ identifica variaciones calculadas con valores redondeados.
                     </p>
                     <div class="case-end">
                         <a class="text-link" href="https://github.com/agromeros/Hybrid-Pitch-Angle-Control-LSTMDRL-HAWT">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
@@ -172,7 +187,7 @@
                             </p>
                         </div>
                         <div>
-                            <h3>Mi trabajo</h3>
+                            <h3>Mi aporte al equipo</h3>
                             <p>
                                 Dentro de un equipo de tres integrantes, desarrollé consultas SQL
                                 para explorar tiempos asociados a los flujos, calidad técnica por
@@ -201,31 +216,30 @@
                                 a satisfacción del cliente.
                             </p>
                         </div>
-                        <div>
-                            <h3>Hallazgo</h3>
-                            <p>
-                                El análisis mostró diferencias de calidad técnica entre flujos de atención
-                                y motivos de salida. Los flujos entrantes que terminaban en transferencia
-                                destacaron como un punto de interés para investigar. Esto permitió pasar
-                                de una descripción general de las llamadas a preguntas concretas sobre
-                                qué procesos revisar y qué información adicional sería necesaria para
-                                proponer mejoras.
 
-                                Este análisis permitió identificar los flujos entrantes que terminaban en transferencia como un foco de revisión por su menor R-Factor promedio. Así, contribuí a orientar las recomendaciones del equipo hacia procesos específicos, con evidencia que permitía justificar dónde profundizar.
-                            </p>
-                        </div>
                     </div>
                     <figure class="architecture">
                         <img src="Images/Projects/athena_r_factor.png"
                             alt="R-Factor promedio por flujo y motivo de salida: los flujos entrantes con transferencia presentan el menor promedio observado. La combinación saliente con transferencia no tiene observaciones en el resultado."
                             loading="lazy">
                         <figcaption>
-                            Calidad técnica del audio según flujo y motivo de salida. Visualización
-                            original del proyecto universitario. La combinación de flujo saliente y
+                            Análisis de calidad técnica por flujo y motivo de salida, desarrollado por mí
+                            dentro del proyecto grupal. Visualización original de la entrega universitaria. La combinación de flujo saliente y
                             transferencia no aparece en los resultados consultados; el cero del gráfico
                             no representa una medición de calidad.
                         </figcaption>
                     </figure>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Qué aportó este análisis</h3>
+                            <p>
+                                Identifiqué los flujos entrantes que terminaban en transferencia como
+                                un foco de revisión por su menor R-Factor promedio. Este resultado aportó
+                                al equipo una referencia concreta para orientar sus recomendaciones
+                                y definir dónde profundizar.
+                            </p>
+                        </div>
+                    </div>
                     <div class="case-end">
                         <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Revisar código y documentación<span aria-hidden="true"> ↗</span></a>
                         <a href="#indice">Volver al índice ↑</a>
@@ -316,37 +330,30 @@
                 <section class="section" id="otros">
                     <p class="eyebrow">Otros trabajos</p>
                     <h2>Más preguntas exploradas.</h2>
-                    <p class="reading">Trabajos de formación conservados en su versión académica. Esta presentación no implica un nuevo entrenamiento de los modelos ni una validación adicional de los simuladores.</p>
+                    <p class="reading">
+                        Otros trabajos de formación que reúnen modelos, comparaciones y simulaciones. Los
+                        repositorios conservan las entregas académicas originales.
+                    </p>
                     <div class="archive">
                         <details>
                             <summary>Fuga de clientes - Business Analytics </summary>
-                            <p>Preparación de datos y comparación de seis clasificadores para estudiar riesgo de abandono en una entidad financiera.</p>
-                            <p class="small">Revisar el tratamiento del desbalance y la evaluación antes de interpretar un resultado como desempeño operativo.</p>
-                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación de seis clasificadores, con preparación de datos, para estudiar el riesgo de abandono en una entidad financiera.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Segmentación de clientes - Fundamentos de Machine Learning </summary>
-                            <p>K-Means, PCA y agrupamiento jerárquico para explorar perfiles según edad, ingresos y hábitos de gasto.</p>
-                            <p class="small">Los grupos dependen de las variables y del preprocesamiento; no son categorías naturales de clientes.</p>
-                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Segmentación exploratoria con K-Means, PCA y agrupamiento jerárquico para comparar perfiles según edad, ingresos y hábitos de gasto.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Simulación del proceso del litio</summary>
-                            <p>Modelo de eventos discretos en FlexSim para representar etapas de producción, productos y subproductos.</p>
-                            <p class="small">Una representación académica del proceso, no un gemelo digital validado de una planta.</p>
-                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Simulación académica de eventos discretos en FlexSim para representar la secuencia de producción y los flujos de productos y subproductos.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Regresión de superficies - Fundamentos de Machine Learning </summary>
-                            <p>Comparación de superficies lineales y polinómicas con una implementación manual de descenso de gradiente.</p>
-                            <p class="small">Trabajo para explorar ajuste y optimización; el error de entrenamiento no basta para evaluar generalización.</p>
-                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación de ajustes lineales y polinómicos mediante una implementación manual de descenso de gradiente.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Inferencia bayesiana - Analítica Bayesiana para Negocios</summary>
-                            <p>Modelo Beta-Binomial y simulación Monte Carlo en R para comparar proporciones de mujeres entre estudiantes y docentes.</p>
-                            <p class="small">La interpretación depende de los datos, los supuestos y la distribución previa.</p>
-                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación probabilística de proporciones de mujeres entre estudiantes y docentes con un modelo Beta-Binomial y simulación Monte Carlo en R, haciendo explícita la incertidumbre de la estimación.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                     </div>
                 </section>
