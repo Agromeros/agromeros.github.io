@@ -4,12 +4,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Proyectos de datos, IA y optimización — Alonso Romero</title>
-        <meta name="description" content="Casos de control eólico, SQL con Amazon Athena y visualización con Power BI. Problema, método, evidencia y limitaciones.">
+        <meta name="description" content="Priorización de inversiones eólicas con AHP y TOPSIS, control de turbinas, análisis con SQL en Amazon Athena y visualización en Power BI.">
         <meta name="theme-color" content="#245C64">
         <link rel="canonical" href="https://agromeros.github.io/projects.html">
         <meta property="og:type" content="website">
         <meta property="og:title" content="Proyectos de datos, IA y optimización — Alonso Romero">
-        <meta property="og:description" content="Casos de control eólico, SQL con Amazon Athena y visualización con Power BI. Problema, método, evidencia y limitaciones.">
+        <meta property="og:description" content="Priorización de inversiones eólicas con AHP y TOPSIS, control de turbinas, análisis con SQL en Amazon Athena y visualización en Power BI.">
         <meta property="og:url" content="https://agromeros.github.io/projects.html">
         <meta property="og:locale" content="es_CL">
         <meta name="twitter:card" content="summary">
@@ -36,20 +36,117 @@
         </header>
         <main id="contenido">
             <header class="page-heading wrap">
-                <p class="eyebrow">Proyectos universitarios</p>
+                <p class="eyebrow">Proyectos</p>
                 <h1>De la pregunta al resultado.</h1>
                 <p class="lead">Una selección de trabajos para mostrar cómo abordo el análisis: qué problema estudio, qué construyo y qué se puede concluir.</p>
             </header>
             <div class="wrap">
                 <nav class="case-index" id="indice" aria-label="Índice de proyectos">
-                    <a href="#tesis">1 · Control eólico</a>
-                    <a href="#athena">2 · Centro de llamadas</a>
-                    <a href="#seguridad">3 · Incidentes urbanos</a>
+                    <a href="#priorizacion-eolica">1 · Análisis multicriterio</a>
+                    <a href="#tesis">2 · Control eólico</a>
+                    <a href="#athena">3 · Centro de llamadas</a>
+                    <a href="#seguridad">4 · Incidentes urbanos</a>
                     <a href="#otros">Otros trabajos</a>
                 </nav>
+                <article class="case" id="priorizacion-eolica">
+                    <div class="case-header">
+                        <p class="eyebrow">Caso 1 · E+PMC · 2026 · En desarrollo</p>
+                        <h2>Priorizar proyectos eólicos cuando no existe un criterio único de decisión.</h2>
+                        <p class="lead">
+                            ¿Cómo comparar oportunidades de inversión cuando los factores técnicos,
+                            económicos, ambientales y estratégicos apuntan en direcciones distintas?
+                        </p>
+                        <div class="project-skills">
+                            <p class="small"><strong>Herramienta</strong> · Excel</p>
+                            <p class="small">
+                                <strong>Métodos</strong> · Análisis de decisión multicriterio (MCDA) ·
+                                AHP · TOPSIS · Análisis de sensibilidad
+                            </p>
+                        </div>
+                    </div>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Problema y decisión</h3>
+                            <p>
+                                Un proyecto con mayor producción esperada puede requerir más inversión
+                                o enfrentar mayores riesgos de desarrollo. En E+PMC busco que el equipo
+                                pueda comparar esas diferencias y explicar por qué daría prioridad
+                                a una oportunidad frente a otra.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Mi trabajo</h3>
+                            <p>
+                                Estoy diseñando una metodología de apoyo a decisiones basada en AHP y TOPSIS 
+                                para estructurar la comparación entre alternativas. 
+                                AHP permite estimar la importancia relativa de los factores evaluados, 
+                                mientras que TOPSIS transforma esas preferencias en una priorización comparable entre proyectos. 
+                                La implementación actual se desarrolla en Excel para facilitar su uso por parte del equipo.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Qué factores consideramos</h3>
+                            <p>
+                                Con el equipo agrupamos los factores relevantes en cuatro dimensiones: 
+                                técnica, económica, ambiental y estratégica. 
+                                El desafío consiste en comparar proyectos que pueden destacar en algunos aspectos y quedar rezagados en otros. 
+                                Entre los factores actualmente considerados se encuentran el LCOE, las restricciones ambientales, 
+                                la complejidad social de los terrenos y otros elementos definidos en conjunto.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Cómo interpretar la priorización</h3>
+                            <p>
+                                El orden dependerá de los criterios, sus pesos y los supuestos de
+                                evaluación. El análisis de sensibilidad permitirá comprobar si pequeños
+                                cambios en los pesos alteran la primera opción y qué criterios conviene
+                                revisar antes de recomendar una inversión.
+                            </p>
+                        </div>
+                    </div>
+                    <h3>Estado del proyecto</h3>
+                    <div class="results">
+                        <div>
+                            <p class="eyebrow">Ya definido</p>
+                            <ul>
+                                <li>Estructura general de criterios.</li>
+                                <li>Grupos que participan en la decisión.</li>
+                                <li>Selección de AHP y TOPSIS.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="eyebrow">En desarrollo</p>
+                            <p>
+                                Estoy precisando los criterios, obteniendo los pesos relativos
+                                y construyendo el modelo. Los próximos pasos son evaluar las
+                                alternativas y analizar la sensibilidad del orden de prioridad.
+                                Aún no hay una clasificación definitiva.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="case-grid">
+                        <div>
+                            <h3>Qué estoy aprendiendo</h3>
+                            <p>
+                                El desafío no está en obtener un ranking, sino en entender qué preguntas debe responder la metodología 
+                                para ser útil a quienes toman decisiones.
+                                ¿Qué proyectos mantienen su posición al cambiar los supuestos?
+                                ¿Qué factores explican realmente el resultado final?
+                                ¿Qué compromisos aparecen entre riesgo, costo y potencial de generación?
+                                ¿Qué tan robusta es una recomendación frente a distintos escenarios?
+                                En la práctica, el valor del modelo no proviene únicamente del resultado, 
+                                sino de hacer explícitos los criterios y razonamientos detrás de una decisión de inversión.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="case-end">
+                        <a class="text-link" href="experience.html#epmc">Mi experiencia en E+PMC ↗</a>
+                        <a href="#indice">Volver al índice ↑</a>
+                    </div>
+                </article>
                 <article class="case" id="tesis">
                     <div class="case-header">
-                        <p class="eyebrow">Caso 1 · Tesis de grado · 2026</p>
+                        <p class="eyebrow">Caso 2 · Tesis de grado · 2026</p>
                         <h2>Predecir el viento para estudiar mejores decisiones de control.</h2>
                         <p class="lead">
                             ¿Qué equilibrio puede alcanzar un controlador entre potencia, dispersión del rotor y suavidad
@@ -164,7 +261,7 @@
                 </article>
                 <article class="case" id="athena">
                     <div class="case-header">
-                        <p class="eyebrow">Caso 2 · Proyecto universitario · Business Analytics</p>
+                        <p class="eyebrow">Caso 3 · Proyecto universitario · Business Analytics</p>
                         <h2>Entender dónde revisar la operación de un centro de llamadas.</h2>
                         <p class="lead">
                             ¿Qué diferencias entre los flujos de atención permiten identificar dónde
@@ -247,7 +344,7 @@
                 </article>
                 <article class="case" id="seguridad">
                     <div class="case-header">
-                        <p class="eyebrow">Caso 3 · Proyecto universitario · Business Analytics · 2025</p>
+                        <p class="eyebrow">Caso 4 · Proyecto universitario · Business Analytics · 2025</p>
                         <h2>Entender qué delitos se registran y cómo explorar sus patrones.</h2>
                         <p class="lead">
                             ¿Qué revelan los tipos de delitos y las armas reportadas sobre los aspectos
@@ -337,23 +434,28 @@
                     <div class="archive">
                         <details>
                             <summary>Fuga de clientes - Business Analytics </summary>
-                            <p>Comparación de seis clasificadores, con preparación de datos, para estudiar el riesgo de abandono en una entidad financiera.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación de seis clasificadores, con preparación de datos, para estudiar el riesgo de abandono en una entidad financiera.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Segmentación de clientes - Fundamentos de Machine Learning </summary>
-                            <p>Segmentación exploratoria con K-Means, PCA y agrupamiento jerárquico para comparar perfiles según edad, ingresos y hábitos de gasto.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Segmentación exploratoria con K-Means, PCA y agrupamiento jerárquico para comparar perfiles según edad, ingresos y hábitos de gasto.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Simulación del proceso del litio</summary>
-                            <p>Simulación académica de eventos discretos en FlexSim para representar la secuencia de producción y los flujos de productos y subproductos.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Simulación académica de eventos discretos en FlexSim para representar la secuencia de producción y los flujos de productos y subproductos.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Regresión de superficies - Fundamentos de Machine Learning </summary>
-                            <p>Comparación de ajustes lineales y polinómicos mediante una implementación manual de descenso de gradiente.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación de ajustes lineales y polinómicos mediante una implementación manual de descenso de gradiente.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                         <details>
                             <summary>Inferencia bayesiana - Analítica Bayesiana para Negocios</summary>
-                            <p>Comparación probabilística de proporciones de mujeres entre estudiantes y docentes con un modelo Beta-Binomial y simulación Monte Carlo en R, haciendo explícita la incertidumbre de la estimación.</p>                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
+                            <p>Comparación probabilística de proporciones de mujeres entre estudiantes y docentes con un modelo Beta-Binomial y simulación Monte Carlo en R, haciendo explícita la incertidumbre de la estimación.</p>
+                            <a class="text-link" href="https://github.com/Agromeros/ProyectosUniversitarios">Consultar repositorio académico<span aria-hidden="true"> ↗</span></a>
                         </details>
                     </div>
                 </section>
